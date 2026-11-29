@@ -848,4 +848,19 @@ T = {
  'J’ai les photos de %1$s produits sur %2$s. J’étudie chaque produit dès que ses photos sont prêtes et, quand je les aurai toutes, les essayages virtuels fonctionneront sur tout votre catalogue.',
  'Ich habe die Fotos von %1$s von %2$s Produkten. Ich studiere jedes Produkt, sobald seine Fotos bereit sind, und wenn ich alle habe, funktionieren die virtuellen Anproben in deinem ganzen Katalog.',
  'Tengo las fotos de %1$s de %2$s productos. Estudio cada producto en cuanto sus fotos están listas y, cuando las tenga todas, las pruebas virtuales funcionarán en todo tu catálogo.'),
+'If you are logged in, the outfits you try on are kept for 4 months under "My outfits" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too.': (
+ 'Se hai effettuato l’accesso, gli outfit che provi restano per 4 mesi in “I miei outfit” nella chat, con i link ai prodotti, e lì puoi eliminarli uno per uno. Quando il tuo account su questo negozio viene eliminato, Pinci elimina anche le tue chat e i tuoi outfit.',
+ 'Si vous êtes connecté, les tenues que vous essayez sont conservées 4 mois dans « Mes tenues » dans la discussion, avec les liens vers les produits, et vous pouvez les supprimer une par une. Lorsque votre compte sur cette boutique est supprimé, Pinci supprime aussi vos discussions et vos tenues.',
+ 'Wenn du angemeldet bist, bleiben die Outfits, die du anprobierst, 4 Monate lang unter „Meine Outfits“ im Chat, mit den Links zu den Produkten, und du kannst jedes davon dort löschen. Wenn dein Konto in diesem Shop gelöscht wird, löscht Pinci auch deine Chats und Outfits.',
+ 'Si has iniciado sesión, los looks que pruebas se guardan 4 meses en «Mis looks» dentro del chat, con los enlaces a los productos, y allí puedes eliminarlos uno a uno. Cuando se elimina tu cuenta en esta tienda, Pinci elimina también tus chats y tus looks.'),
+'The chats, virtual try-ons and saved outfits of this customer were deleted from Camille.': (
+ 'Le chat, le prove virtuali e gli outfit salvati di questo cliente sono stati eliminati da Camille.',
+ 'Les discussions, les essayages virtuels et les tenues enregistrées de ce client ont été supprimés de Camille.',
+ 'Die Chats, virtuellen Anproben und gespeicherten Outfits dieses Kunden wurden aus Camille gelöscht.',
+ 'Los chats, las pruebas virtuales y los looks guardados de este cliente se han eliminado de Camille.'),
+'Camille could not be reached. Try again in a few minutes.': (
+ 'Camille non è raggiungibile. Riprova tra qualche minuto.',
+ 'Camille n’est pas joignable. Réessayez dans quelques minutes.',
+ 'Camille ist nicht erreichbar. Versuch es in ein paar Minuten noch einmal.',
+ 'No se puede contactar con Camille. Inténtalo de nuevo en unos minutos.'),
 }

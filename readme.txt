@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.3
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,7 @@ Camille only suggests what you sell. She works from your own catalog, follows yo
 * Give her a name, a gender and a face, from a gallery of portraits or with your own photo.
 * Set usage limits for visitors and customers, so credits go to real shoppers.
 * Read the conversations and try-ons of your customers in WooCommerce > Camille and on each customer profile.
+* Logged-in customers find the outfits they tried on in the last 4 months under "My outfits" in the chat, with the links to the products and a Share button.
 * A "Camille button" block and a `[camille_button]` shortcode to place a button anywhere.
 * Admin screens in English, Italian, French, German and Spanish.
 
@@ -51,7 +52,8 @@ This plugin connects your shop to **Pinci**, the service that runs Camille, prov
 * **When you customise the personal shopper**, the plugin sends the name, the gender and, if you upload one, the photo you chose to `https://woo.pinci.ai`.
 * **When you open the Conversations or Virtual try-ons tab, or a customer profile**, the plugin reads the chats and try-ons of your customers from `https://woo.pinci.ai`. Pinci knows a customer only by the WordPress user number: the names and emails you see come from your own site and are never sent.
 * **Once an hour, and when you open the settings page**, the plugin asks `https://woo.pinci.ai` whether Camille is on, how many credits are left, the usage limits you set for your customers and the name and photo of your personal shopper. It keeps a small copy of the photo in your uploads folder (`wp-content/uploads/camille-personal-shopper`), so your visitors' browsers do not contact Pinci to show the chat button. Once, after connecting, it receives the key it uses to sign the account number of logged-in visitors.
-* **On your shop pages**, for the visitors you chose, the browser contacts Pinci only when the visitor opens the chat: the chat window is loaded from `https://pinci.ai`. (If a virtual try-on started in the chat is still running when the visitor moves to another page, the chat is loaded again in the background to finish it.) What a visitor writes in the chat, the photos they choose to upload for the virtual try-on and the product they open Camille from are processed by Pinci to answer them. For a logged-in visitor the chat also receives the number of their account on your shop, signed by the plugin, so the usage limits you set follow them; shop managers are marked as such and have no limits. The plugin does not send visitors' names, emails or orders.
+* **On your shop pages**, for the visitors you chose, the browser contacts Pinci only when the visitor opens the chat: the chat window is loaded from `https://pinci.ai`. (If a virtual try-on started in the chat is still running when the visitor moves to another page, the chat is loaded again in the background to finish it.) What a visitor writes in the chat, the photos they choose to upload for the virtual try-on and the product they open Camille from are processed by Pinci to answer them. For a logged-in visitor the chat also receives the number of their account on your shop, signed by the plugin, so the usage limits you set follow them; shop managers are marked as such and have no limits. The try-ons of a logged-in visitor are kept for 4 months under "My outfits" in the chat, where they can delete them. The plugin does not send visitors' names, emails or orders.
+* **When a user account is deleted on your site** (or you erase a user's personal data in Tools > Erase Personal Data), the plugin sends the user number to `https://woo.pinci.ai`, which deletes that customer's chats, try-ons and saved outfits.
 
 Pinci terms of use: https://pinci.ai/terms
 Pinci privacy policy: https://pinci.ai/privacy
@@ -109,6 +111,11 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.6.0 =
+* "My outfits" in the chat: logged-in customers see again the outfits they tried on in the last 4 months, with the links to the products, share them and delete them.
+* When a user is deleted, or you erase their personal data in Tools > Erase Personal Data, their chats, try-ons and outfits are deleted from Camille too.
+* The suggested privacy policy text explains the outfit archive.
 
 = 0.5.3 =
 * The catalog sync is quick again on large shops: the products are sent at once, and their photos are copied afterwards in the background, four at a time.

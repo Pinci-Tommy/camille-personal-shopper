@@ -1200,27 +1200,39 @@ msgstr "Troppi tentativi. Attendi qualche minuto e riprova."
 msgid "Unexpected answer from Camille (code %d)."
 msgstr "Risposta inattesa da Camille (codice %d)."
 
-#: includes/class-camille-ps-privacy.php:32
+#: includes/class-camille-ps-privacy.php:95 includes/class-camille-ps-privacy.php:148
+msgid "Camille – AI Personal Shopper"
+msgstr "Camille – AI Personal Shopper"
+
+#: includes/class-camille-ps-privacy.php:121
+msgid "The chats, virtual try-ons and saved outfits of this customer were deleted from Camille."
+msgstr "Le chat, le prove virtuali e gli outfit salvati di questo cliente sono stati eliminati da Camille."
+
+#: includes/class-camille-ps-privacy.php:125
+msgid "Camille could not be reached. Try again in a few minutes."
+msgstr "Camille non è raggiungibile. Riprova tra qualche minuto."
+
+#: includes/class-camille-ps-privacy.php:136
 msgid "Camille is provided by Pinci (Instamark S.r.l.). The text below is a suggestion: adapt it to your shop."
 msgstr "Camille è fornita da Pinci (Instamark S.r.l.). Il testo qui sotto è un suggerimento, adattalo al tuo negozio."
 
-#: includes/class-camille-ps-privacy.php:33
+#: includes/class-camille-ps-privacy.php:137
 msgid "Suggested text:"
 msgstr "Testo suggerito:"
 
-#: includes/class-camille-ps-privacy.php:34
+#: includes/class-camille-ps-privacy.php:138
 msgid "This shop offers Camille, an AI personal shopper provided by Pinci (Instamark S.r.l., Italy). When you open the chat, it is loaded from pinci.ai and what you write, the photos you choose to upload for the virtual try-on and the products you look at are processed by Pinci to answer you and to show the products on your photo. The chat does not receive your name, email or orders from this shop. If you are logged in to your account, it receives only the number of the account, so that the usage limits of this shop follow you on every device."
 msgstr "Questo negozio offre Camille, una personal shopper AI fornita da Pinci (Instamark S.r.l., Italia). Quando apri la chat, viene caricata da pinci.ai. Quello che scrivi, le foto che scegli di caricare per la prova virtuale e i prodotti che guardi sono trattati da Pinci per risponderti e per mostrare i prodotti sulla tua foto. La chat non riceve da questo negozio il tuo nome, la tua email o i tuoi ordini. Se hai effettuato l’accesso al tuo account, riceve solo il numero dell’account, così i limiti d’uso di questo negozio valgono per te su ogni dispositivo."
 
+#: includes/class-camille-ps-privacy.php:139
+msgid "If you are logged in, the outfits you try on are kept for 4 months under \"My outfits\" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too."
+msgstr "Se hai effettuato l’accesso, gli outfit che provi restano per 4 mesi in “I miei outfit” nella chat, con i link ai prodotti, e lì puoi eliminarli uno per uno. Quando il tuo account su questo negozio viene eliminato, Pinci elimina anche le tue chat e i tuoi outfit."
+
 #. translators: %s: link to the Pinci privacy policy.
-#: includes/class-camille-ps-privacy.php:38
+#: includes/class-camille-ps-privacy.php:143
 #, php-format
 msgid "How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s."
 msgstr "Come Pinci tratta questi dati, per quanto tempo li conserva e come chiederne l’accesso o la cancellazione è spiegato in %s."
-
-#: includes/class-camille-ps-privacy.php:43
-msgid "Camille – AI Personal Shopper"
-msgstr "Camille – AI Personal Shopper"
 
 #. block title
 #: blocks/camille-button/block.json blocks/camille-button/index.js:24

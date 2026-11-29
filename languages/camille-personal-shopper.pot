@@ -1200,26 +1200,38 @@ msgstr ""
 msgid "Unexpected answer from Camille (code %d)."
 msgstr ""
 
-#: includes/class-camille-ps-privacy.php:32
+#: includes/class-camille-ps-privacy.php:95 includes/class-camille-ps-privacy.php:148
+msgid "Camille – AI Personal Shopper"
+msgstr ""
+
+#: includes/class-camille-ps-privacy.php:121
+msgid "The chats, virtual try-ons and saved outfits of this customer were deleted from Camille."
+msgstr ""
+
+#: includes/class-camille-ps-privacy.php:125
+msgid "Camille could not be reached. Try again in a few minutes."
+msgstr ""
+
+#: includes/class-camille-ps-privacy.php:136
 msgid "Camille is provided by Pinci (Instamark S.r.l.). The text below is a suggestion: adapt it to your shop."
 msgstr ""
 
-#: includes/class-camille-ps-privacy.php:33
+#: includes/class-camille-ps-privacy.php:137
 msgid "Suggested text:"
 msgstr ""
 
-#: includes/class-camille-ps-privacy.php:34
+#: includes/class-camille-ps-privacy.php:138
 msgid "This shop offers Camille, an AI personal shopper provided by Pinci (Instamark S.r.l., Italy). When you open the chat, it is loaded from pinci.ai and what you write, the photos you choose to upload for the virtual try-on and the products you look at are processed by Pinci to answer you and to show the products on your photo. The chat does not receive your name, email or orders from this shop. If you are logged in to your account, it receives only the number of the account, so that the usage limits of this shop follow you on every device."
 msgstr ""
 
-#. translators: %s: link to the Pinci privacy policy.
-#: includes/class-camille-ps-privacy.php:38
-#, php-format
-msgid "How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s."
+#: includes/class-camille-ps-privacy.php:139
+msgid "If you are logged in, the outfits you try on are kept for 4 months under \"My outfits\" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too."
 msgstr ""
 
-#: includes/class-camille-ps-privacy.php:43
-msgid "Camille – AI Personal Shopper"
+#. translators: %s: link to the Pinci privacy policy.
+#: includes/class-camille-ps-privacy.php:143
+#, php-format
+msgid "How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s."
 msgstr ""
 
 #. block title
