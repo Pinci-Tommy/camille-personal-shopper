@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.6.1 =
+* Shop managers find their own try-ons under "My outfits" too, and still have no usage limits.
 
 = 0.6.0 =
 * "My outfits" in the chat: logged-in customers see again the outfits they tried on in the last 4 months, with the links to the products, share them and delete them.

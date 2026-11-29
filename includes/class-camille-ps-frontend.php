@@ -145,8 +145,9 @@ class Camille_PS_Frontend {
 
 	/**
 	 * Tells Camille who the visitor is, signed with the shop's key so nobody can pretend to be
-	 * someone else. Shop managers are recognised as the merchant: no limit applies to them.
-	 * Customers are known by their numeric account id only (no name, no email). Guests get nothing.
+	 * someone else. Shop managers are recognised as the merchant: no limit applies to them, and
+	 * their account number keeps their own "My outfits". Customers are known by their numeric
+	 * account id only (no name, no email). Guests get nothing.
 	 * The page is personal for logged-in visitors, so page caches do not share these values.
 	 *
 	 * @return array<string,string>|null
@@ -159,23 +160,23 @@ class Camille_PS_Frontend {
 		if ( '' === $key ) {
 			return null;
 		}
-		$now = (string) time();
-		if ( current_user_can( 'manage_woocommerce' ) ) {
-			return array(
-				'dts'  => $now,
-				'dsig' => hash_hmac( 'sha256', 'camille-design-v1.' . $now, $key ),
-			);
-		}
-		$user_id = (string) get_current_user_id();
+		$now        = (string) time();
+		$is_manager = current_user_can( 'manage_woocommerce' );
+		$user_id    = (string) get_current_user_id();
 		// Chosen customers carry the same mark as Shopify's camille-preview tag.
-		$tag = Camille_PS_Customers::is_chosen( get_current_user_id() ) ? '1' : '0';
-		return array(
+		$tag   = ! $is_manager && Camille_PS_Customers::is_chosen( get_current_user_id() ) ? '1' : '0';
+		$proof = array(
 			'customerId' => $user_id,
 			'cid'        => $user_id,
 			'tag'        => $tag,
 			'ts'         => $now,
 			'sig'        => hash_hmac( 'sha256', 'camille-proof-v1.' . $user_id . '.' . $tag . '.' . $now, $key ),
 		);
+		if ( $is_manager ) {
+			$proof['dts']  = $now;
+			$proof['dsig'] = hash_hmac( 'sha256', 'camille-design-v1.' . $now, $key );
+		}
+		return $proof;
 	}
 
 	/**
