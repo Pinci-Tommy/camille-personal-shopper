@@ -170,13 +170,13 @@ msgid "Camille – AI Personal Shopper needs WooCommerce. Install and activate W
 msgstr ""
 
 #. translators: %s: name of the personal shopper (Camille unless the shop renamed her).
-#: includes/class-camille-ps-frontend.php:223
+#: includes/class-camille-ps-frontend.php:224
 #, php-format
 msgid "Try with %s"
 msgstr ""
 
 #. translators: %s: name of the personal shopper (Camille unless the shop renamed her).
-#: includes/class-camille-ps-frontend.php:223
+#: includes/class-camille-ps-frontend.php:224
 #, php-format
 msgid "Ask %s"
 msgstr ""
@@ -1294,7 +1294,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: camille-personal-shopper.php
-msgid "Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce"
+msgid "Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce"
 msgstr ""
 
 #. Description of the plugin

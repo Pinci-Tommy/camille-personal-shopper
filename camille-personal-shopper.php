@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce
+ * Plugin Name:       Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce
  * Plugin URI:        https://camille-ai.com
  * Description:       Camille is an AI fashion shopping assistant. She advises your customers in chat, suggests outfits from your catalog and shows them on the customer's own photo.
  * Version:           0.6.1

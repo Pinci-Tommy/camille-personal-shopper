@@ -1,4 +1,4 @@
-=== Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce ===
+=== Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce ===
 Contributors: instamarksrl
 Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recommendations
 Requires at least: 6.2

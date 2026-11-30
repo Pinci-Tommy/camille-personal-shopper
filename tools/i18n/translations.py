@@ -352,11 +352,11 @@ T = {
  'Camille con este producto (en páginas de producto)'),
 'The chat with Camille': ('La chat con Camille', 'La discussion avec Camille', 'Den Chat mit Camille', 'El chat con Camille'),
 # Kept in English: WordPress.org accepts the WooCommerce trademark only as "for WooCommerce".
-'Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce': (
- 'Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce'),
+'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce': (
+ 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce'),
 'Camille is an AI fashion shopping assistant. She advises your customers in chat, suggests outfits from your catalog and shows them on the customer\'s own photo.': (
  'Camille è un\'assistente AI allo shopping per la moda. Consiglia i clienti in chat, propone outfit dal catalogo e li mostra sulla foto del cliente.',
  'Camille est une assistante d’achat IA pour la mode. Elle conseille vos clients en discussion, propose des tenues issues de votre catalogue et les montre sur la photo du client.',
