@@ -8,7 +8,7 @@
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * Author:            Instamark S.r.l.
- * Author URI:        https://camille-ai.com
+ * Author URI:        https://instamark.it
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       camille-personal-shopper
