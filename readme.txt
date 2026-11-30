@@ -14,7 +14,15 @@ An AI fashion shopping assistant. Camille builds outfits from your catalog and s
 
 Camille is an AI fashion shopping assistant for your WooCommerce store. She lives in a chat window on your shop and helps your customers the way a good sales assistant does in a boutique. She asks what they are looking for, suggests products from your catalog, puts together complete outfits and, with virtual try-on, shows how they look on the customer's own photo.
 
+https://www.youtube.com/watch?v=TTEde_cAFFc
+
 Camille only suggests what you sell. She works from your own catalog, follows your prices and stock, and never recommends sold-out products.
+
+= See it in a chat =
+
+A customer sends a photo and Camille shows the outfit on it, from the front and from the back.
+
+https://www.youtube.com/watch?v=zVvUHuNZ6Xo
 
 = For your customers =
 
