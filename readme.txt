@@ -100,11 +100,12 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 
 1. Camille in the chat on a product page, suggesting an outfit from the shop's catalog.
 2. A virtual try-on. The customer sees a whole outfit on their own photo (the person shown here is an AI-generated image).
-3. Camille on a phone.
+3. On a phone, a logged-in customer opens a saved outfit under "My outfits", where they can share it or delete it.
 4. Status, credits and catalog sync in WooCommerce > Camille.
 5. Choose the name, gender and portrait of your personal shopper.
-6. Choose who sees Camille and set usage limits.
-7. The chats and try-ons of your customers.
+6. Choose who sees Camille.
+7. Set usage limits for visitors and logged-in customers.
+8. The virtual try-ons of your customers, each with a link to its chat.
 
 == Credits ==
 
