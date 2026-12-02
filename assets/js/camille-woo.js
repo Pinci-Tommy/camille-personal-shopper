@@ -27,12 +27,12 @@
     var p = (personaName && String(personaName).trim()) || 'Camille';
     var l = String(lang || 'en').toLowerCase();
     var common = {
-      floatCta: 'Personal Shopper',
+      floatCta: 'AI Personal Shopper',
       overlayLabel: p + ' — personal shopper',
     };
     var byLang = {
       it: {
-        floatOpen: 'Apri Personal Shopper',
+        floatOpen: 'Apri AI Personal Shopper',
         floatClose: 'Chiudi ' + p,
         floatPanelOpen: p + ' — pannello aperto',
         productCta: 'Prova con ' + p,
@@ -46,7 +46,7 @@
         closeImage: 'Chiudi immagine',
       },
       fr: {
-        floatOpen: 'Ouvrir le Personal Shopper',
+        floatOpen: 'Ouvrir l\'AI Personal Shopper',
         floatClose: 'Fermer ' + p,
         floatPanelOpen: p + ' — panneau ouvert',
         productCta: 'Essayer avec ' + p,
@@ -60,7 +60,7 @@
         closeImage: 'Fermer l’image',
       },
       de: {
-        floatOpen: 'Personal Shopper öffnen',
+        floatOpen: 'AI Personal Shopper öffnen',
         floatClose: p + ' schließen',
         floatPanelOpen: p + ' — Fenster geöffnet',
         productCta: 'Mit ' + p + ' anprobieren',
@@ -74,7 +74,7 @@
         closeImage: 'Bild schließen',
       },
       es: {
-        floatOpen: 'Abrir Personal Shopper',
+        floatOpen: 'Abrir AI Personal Shopper',
         floatClose: 'Cerrar ' + p,
         floatPanelOpen: p + ' — panel abierto',
         productCta: 'Probar con ' + p,
@@ -88,7 +88,7 @@
         closeImage: 'Cerrar imagen',
       },
       en: {
-        floatOpen: 'Open Personal Shopper',
+        floatOpen: 'Open AI Personal Shopper',
         floatClose: 'Close ' + p,
         floatPanelOpen: p + ' — panel open',
         productCta: 'Try with ' + p,
