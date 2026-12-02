@@ -935,10 +935,18 @@
         'position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;' +
         'border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:30px;line-height:44px;' +
         'cursor:pointer;padding:0;font-family:system-ui,sans-serif;';
+      /* AI disclosure sent by the iframe ("AI simulation"), shown under the image. */
+      var caption = document.createElement('div');
+      caption.style.cssText =
+        'position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);' +
+        'padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;' +
+        'line-height:1.3;font-family:system-ui,sans-serif;white-space:nowrap;pointer-events:none;';
+      caption.style.display = 'none';
       root.appendChild(img);
+      root.appendChild(caption);
       root.appendChild(close);
       document.body.appendChild(root);
-      return { root: root, img: img, close: close };
+      return { root: root, img: img, close: close, caption: caption };
     }
 
     function isLightboxOpen() {
@@ -973,12 +981,17 @@
       });
     }
 
-    function openLightbox(url) {
+    var LIGHTBOX_MAX_CAPTION_LENGTH = 60;
+
+    function openLightbox(url, caption) {
       if (!isAllowedLightboxUrl(url)) {
         postLightboxResult('PINCI_LIGHTBOX_FAILED');
         return;
       }
       if (!lightbox) initLightbox();
+      var hasCaption = typeof caption === 'string' && caption.length > 0 && caption.length <= LIGHTBOX_MAX_CAPTION_LENGTH;
+      lightbox.caption.textContent = hasCaption ? caption : '';
+      lightbox.caption.style.display = hasCaption ? 'block' : 'none';
       lightbox.img.src = url;
       lightbox.root.style.display = 'flex';
       setPageScrollLocked(true);
@@ -994,7 +1007,7 @@
       if (ev.data && ev.data.type === 'PINCI_ACTIVITY_STATE') {
         onIframeActivityState(ev.data);
       } else if (ev.data && ev.data.type === 'PINCI_OPEN_LIGHTBOX') {
-        openLightbox(ev.data.url);
+        openLightbox(ev.data.url, ev.data.caption);
       }
     });
 
