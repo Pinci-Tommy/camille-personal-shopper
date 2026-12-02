@@ -1,10 +1,10 @@
-=== Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce ===
+=== Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce ===
 Contributors: instamarksrl
 Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recommendations
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,10 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.6.2 =
+* New name, Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce. Your personal shopper is still called Camille, or the name you gave her.
+* The chat window on your shop no longer shows a "Powered by" credit.
 
 = 0.6.1 =
 * Shop managers find their own try-ons under "My outfits" too, and still have no usage limits.

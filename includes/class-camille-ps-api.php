@@ -37,7 +37,7 @@ class Camille_PS_API {
 	public static function signed( $method, $path, $payload = null, $timeout = 20 ) {
 		$connection = Camille_PS_Options::connection();
 		if ( ! $connection ) {
-			return new WP_Error( 'camille_ps_not_connected', __( 'The shop is not connected to Camille.', 'camille-personal-shopper' ) );
+			return new WP_Error( 'camille_ps_not_connected', __( 'The shop is not connected to Camille.', 'pinci-fashion-shopping-assistant' ) );
 		}
 		$body = null === $payload ? '' : wp_json_encode( $payload );
 		return self::request( $method, $path, $body, self::signature_headers( $connection, $method, $path, $body ), $timeout );
@@ -304,21 +304,21 @@ class Camille_PS_API {
 	 */
 	public static function error_message( $result ) {
 		if ( is_wp_error( $result ) ) {
-			return __( 'Camille could not be reached. Please try again in a few minutes.', 'camille-personal-shopper' );
+			return __( 'Camille could not be reached. Please try again in a few minutes.', 'pinci-fashion-shopping-assistant' );
 		}
 		if ( 503 === $result['code'] && ! empty( $result['body']['isDisabled'] ) ) {
-			return __( 'Camille is temporarily paused. Your shop keeps working normally.', 'camille-personal-shopper' );
+			return __( 'Camille is temporarily paused. Your shop keeps working normally.', 'pinci-fashion-shopping-assistant' );
 		}
 		if ( 503 === $result['code'] || $result['code'] >= 500 ) {
-			return __( 'Camille is not available right now. Please try again in a few minutes.', 'camille-personal-shopper' );
+			return __( 'Camille is not available right now. Please try again in a few minutes.', 'pinci-fashion-shopping-assistant' );
 		}
 		if ( 401 === $result['code'] ) {
-			return __( 'Camille did not recognise this shop. Disconnect and connect it again.', 'camille-personal-shopper' );
+			return __( 'Camille did not recognise this shop. Disconnect and connect it again.', 'pinci-fashion-shopping-assistant' );
 		}
 		if ( 429 === $result['code'] ) {
-			return __( 'Too many attempts. Please wait a few minutes and try again.', 'camille-personal-shopper' );
+			return __( 'Too many attempts. Please wait a few minutes and try again.', 'pinci-fashion-shopping-assistant' );
 		}
 		/* translators: %d: HTTP status code. */
-		return sprintf( __( 'Unexpected answer from Camille (code %d).', 'camille-personal-shopper' ), (int) $result['code'] );
+		return sprintf( __( 'Unexpected answer from Camille (code %d).', 'pinci-fashion-shopping-assistant' ), (int) $result['code'] );
 	}
 }

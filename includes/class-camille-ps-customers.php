@@ -93,11 +93,11 @@ class Camille_PS_Customers {
 		if ( ! self::can_choose() || ! $user instanceof WP_User ) {
 			return;
 		}
-		echo '<h2>' . esc_html__( 'Camille', 'camille-personal-shopper' ) . '</h2>';
-		echo '<table class="form-table" role="presentation"><tr><th scope="row">' . esc_html__( 'Preview', 'camille-personal-shopper' ) . '</th><td>';
+		echo '<h2>' . esc_html__( 'Camille', 'pinci-fashion-shopping-assistant' ) . '</h2>';
+		echo '<table class="form-table" role="presentation"><tr><th scope="row">' . esc_html__( 'Preview', 'pinci-fashion-shopping-assistant' ) . '</th><td>';
 		wp_nonce_field( 'camille_ps_preview_' . $user->ID, 'camille_ps_preview_nonce' );
-		echo '<label><input type="checkbox" name="camille_ps_preview" value="yes" ' . checked( self::is_chosen( $user->ID ), true, false ) . '> ' . esc_html__( 'This customer can see Camille', 'camille-personal-shopper' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Applies when Camille is visible to "Administrators and chosen customers" (WooCommerce > Camille).', 'camille-personal-shopper' ) . '</p>';
+		echo '<label><input type="checkbox" name="camille_ps_preview" value="yes" ' . checked( self::is_chosen( $user->ID ), true, false ) . '> ' . esc_html__( 'This customer can see Camille', 'pinci-fashion-shopping-assistant' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Applies when Camille is visible to "Administrators and chosen customers" (WooCommerce > Camille).', 'pinci-fashion-shopping-assistant' ) . '</p>';
 		echo '</td></tr>';
 		self::render_activity_rows( $user->ID );
 		echo '</table>';
@@ -114,29 +114,29 @@ class Camille_PS_Customers {
 		}
 		$summary = Camille_PS_Activity::customer_summary( $user_id );
 		if ( null === $summary ) {
-			echo '<tr><th scope="row">' . esc_html__( 'Activity', 'camille-personal-shopper' ) . '</th><td><span class="description">' . esc_html__( 'The chats of this customer cannot be read right now.', 'camille-personal-shopper' ) . '</span></td></tr>';
+			echo '<tr><th scope="row">' . esc_html__( 'Activity', 'pinci-fashion-shopping-assistant' ) . '</th><td><span class="description">' . esc_html__( 'The chats of this customer cannot be read right now.', 'pinci-fashion-shopping-assistant' ) . '</span></td></tr>';
 			return;
 		}
 		$chats = sprintf(
 			/* translators: %s: number of chats. */
-			_n( '%s conversation', '%s conversations', $summary['conversations'], 'camille-personal-shopper' ),
+			_n( '%s conversation', '%s conversations', $summary['conversations'], 'pinci-fashion-shopping-assistant' ),
 			number_format_i18n( $summary['conversations'] )
 		);
 		$try_ons = sprintf(
 			/* translators: %s: number of virtual try-ons. */
-			_n( '%s virtual try-on', '%s virtual try-ons', $summary['tryOns'], 'camille-personal-shopper' ),
+			_n( '%s virtual try-on', '%s virtual try-ons', $summary['tryOns'], 'pinci-fashion-shopping-assistant' ),
 			number_format_i18n( $summary['tryOns'] )
 		);
-		echo '<tr><th scope="row">' . esc_html__( 'Activity', 'camille-personal-shopper' ) . '</th><td>';
+		echo '<tr><th scope="row">' . esc_html__( 'Activity', 'pinci-fashion-shopping-assistant' ) . '</th><td>';
 		echo $summary['conversations'] ? '<a href="' . esc_url( Camille_PS_Activity::tab_url( Camille_PS_Activity::TAB_CONVERSATIONS, array( 'customer' => $user_id ) ) ) . '">' . esc_html( $chats ) . '</a>' : esc_html( $chats );
 		echo ' · ';
 		echo $summary['tryOns'] ? '<a href="' . esc_url( Camille_PS_Activity::tab_url( Camille_PS_Activity::TAB_TRY_ONS, array( 'customer' => $user_id ) ) ) . '">' . esc_html( $try_ons ) . '</a>' : esc_html( $try_ons );
-		echo '<p class="description">' . esc_html__( 'Chats stay available for about 30 days.', 'camille-personal-shopper' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Chats stay available for about 30 days.', 'pinci-fashion-shopping-assistant' ) . '</p>';
 		echo '</td></tr>';
-		echo '<tr><th scope="row">' . esc_html__( 'Virtual try-ons', 'camille-personal-shopper' ) . '</th><td>';
+		echo '<tr><th scope="row">' . esc_html__( 'Virtual try-ons', 'pinci-fashion-shopping-assistant' ) . '</th><td>';
 		echo '<input type="hidden" name="camille_ps_block_was" value="' . ( $summary['isBlocked'] ? '1' : '0' ) . '">';
-		echo '<label><input type="checkbox" name="camille_ps_block" value="1" ' . checked( $summary['isBlocked'], true, false ) . '> ' . esc_html__( 'Block the virtual try-ons of this customer', 'camille-personal-shopper' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'For a customer who uses up your credits. The chat stays open.', 'camille-personal-shopper' ) . '</p>';
+		echo '<label><input type="checkbox" name="camille_ps_block" value="1" ' . checked( $summary['isBlocked'], true, false ) . '> ' . esc_html__( 'Block the virtual try-ons of this customer', 'pinci-fashion-shopping-assistant' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'For a customer who uses up your credits. The chat stays open.', 'pinci-fashion-shopping-assistant' ) . '</p>';
 		echo '</td></tr>';
 	}
 
@@ -177,7 +177,7 @@ class Camille_PS_Customers {
 		}
 		delete_transient( $key );
 		/* translators: %s: reason. */
-		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( sprintf( __( 'Camille: the virtual try-ons of this customer could not be changed. %s', 'camille-personal-shopper' ), $error ) ) . '</p></div>';
+		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( sprintf( __( 'Camille: the virtual try-ons of this customer could not be changed. %s', 'pinci-fashion-shopping-assistant' ), $error ) ) . '</p></div>';
 	}
 
 	/**
@@ -202,8 +202,8 @@ class Camille_PS_Customers {
 	 */
 	public static function bulk_actions( $actions ) {
 		if ( self::can_choose() ) {
-			$actions['camille_ps_choose']   = __( 'Show Camille', 'camille-personal-shopper' );
-			$actions['camille_ps_unchoose'] = __( 'Stop showing Camille', 'camille-personal-shopper' );
+			$actions['camille_ps_choose']   = __( 'Show Camille', 'pinci-fashion-shopping-assistant' );
+			$actions['camille_ps_unchoose'] = __( 'Stop showing Camille', 'pinci-fashion-shopping-assistant' );
 		}
 		return $actions;
 	}
@@ -249,9 +249,9 @@ class Camille_PS_Customers {
 		// phpcs:enable
 		$text = 'chosen' === $kind
 			/* translators: %d: number of users. */
-			? _n( '%d customer can now see Camille.', '%d customers can now see Camille.', $count, 'camille-personal-shopper' )
+			? _n( '%d customer can now see Camille.', '%d customers can now see Camille.', $count, 'pinci-fashion-shopping-assistant' )
 			/* translators: %d: number of users. */
-			: _n( '%d customer no longer sees Camille.', '%d customers no longer see Camille.', $count, 'camille-personal-shopper' );
+			: _n( '%d customer no longer sees Camille.', '%d customers no longer see Camille.', $count, 'pinci-fashion-shopping-assistant' );
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( $text, $count ) ) . '</p></div>';
 	}
 
@@ -263,7 +263,7 @@ class Camille_PS_Customers {
 	 */
 	public static function add_column( $columns ) {
 		if ( self::can_choose() ) {
-			$columns['camille_ps'] = __( 'Camille', 'camille-personal-shopper' );
+			$columns['camille_ps'] = __( 'Camille', 'pinci-fashion-shopping-assistant' );
 		}
 		return $columns;
 	}
@@ -280,7 +280,7 @@ class Camille_PS_Customers {
 		if ( 'camille_ps' !== $column ) {
 			return $output;
 		}
-		return self::is_chosen( $user_id ) ? '<span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Sees Camille', 'camille-personal-shopper' ) . '</span>' : '';
+		return self::is_chosen( $user_id ) ? '<span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Sees Camille', 'pinci-fashion-shopping-assistant' ) . '</span>' : '';
 	}
 
 	/**
@@ -298,7 +298,7 @@ class Camille_PS_Customers {
 			return $views;
 		}
 		$is_current          = ! empty( $_GET[ self::VIEW ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- list filter.
-		$views['camille_ps'] = '<a href="' . esc_url( self::list_url() ) . '"' . ( $is_current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html__( 'Camille', 'camille-personal-shopper' ) . ' <span class="count">(' . esc_html( number_format_i18n( $count ) ) . ')</span></a>';
+		$views['camille_ps'] = '<a href="' . esc_url( self::list_url() ) . '"' . ( $is_current ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html__( 'Camille', 'pinci-fashion-shopping-assistant' ) . ' <span class="count">(' . esc_html( number_format_i18n( $count ) ) . ')</span></a>';
 		return $views;
 	}
 

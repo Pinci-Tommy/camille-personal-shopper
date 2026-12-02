@@ -1,7 +1,7 @@
 """Small gettext extractor for the plugin: PHP and JS calls with the plugin text domain, block.json."""
 import json, re, sys, os
 
-DOMAIN = 'camille-personal-shopper'
+DOMAIN = 'pinci-fashion-shopping-assistant'
 root = sys.argv[1]
 entries = {}  # (ctx, msgid, plural) -> {refs, comments, js}
 
@@ -53,7 +53,7 @@ for dirpath, _, files in os.walk(root):
             for kw in data.get('keywords', []):
                 add(kw, None, rel, 'block keyword', False)
 # plugin header
-add('Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce', None, 'camille-personal-shopper.php', 'Plugin Name of the plugin', False)
+add('Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce', None, 'camille-personal-shopper.php', 'Plugin Name of the plugin', False)
 add('Camille is an AI fashion shopping assistant. She advises your customers in chat, suggests outfits from your catalog and shows them on the customer\'s own photo.', None, 'camille-personal-shopper.php', 'Description of the plugin', False)
 add('Instamark S.r.l.', None, 'camille-personal-shopper.php', 'Author of the plugin', False)
 

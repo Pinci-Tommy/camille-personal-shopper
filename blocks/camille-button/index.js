@@ -11,8 +11,8 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var fallback = attributes.mode === 'chat'
-				? __( 'Ask Camille', 'camille-personal-shopper' )
-				: __( 'Try with Camille', 'camille-personal-shopper' );
+				? __( 'Ask Camille', 'pinci-fashion-shopping-assistant' )
+				: __( 'Try with Camille', 'pinci-fashion-shopping-assistant' );
 			return el(
 				element.Fragment,
 				null,
@@ -21,21 +21,21 @@
 					null,
 					el(
 						components.PanelBody,
-						{ title: __( 'Camille button', 'camille-personal-shopper' ) },
+						{ title: __( 'Camille button', 'pinci-fashion-shopping-assistant' ) },
 						el( components.TextControl, {
-							label: __( 'Text', 'camille-personal-shopper' ),
-							help: __( 'Leave empty for the default text in the language of the page.', 'camille-personal-shopper' ),
+							label: __( 'Text', 'pinci-fashion-shopping-assistant' ),
+							help: __( 'Leave empty for the default text in the language of the page.', 'pinci-fashion-shopping-assistant' ),
 							value: attributes.label,
 							onChange: function ( value ) {
 								props.setAttributes( { label: value } );
 							},
 						} ),
 						el( components.SelectControl, {
-							label: __( 'What it opens', 'camille-personal-shopper' ),
+							label: __( 'What it opens', 'pinci-fashion-shopping-assistant' ),
 							value: attributes.mode,
 							options: [
-								{ value: 'tryon', label: __( 'Camille with this product (on product pages)', 'camille-personal-shopper' ) },
-								{ value: 'chat', label: __( 'The chat with Camille', 'camille-personal-shopper' ) },
+								{ value: 'tryon', label: __( 'Camille with this product (on product pages)', 'pinci-fashion-shopping-assistant' ) },
+								{ value: 'chat', label: __( 'The chat with Camille', 'pinci-fashion-shopping-assistant' ) },
 							],
 							onChange: function ( value ) {
 								props.setAttributes( { mode: value } );

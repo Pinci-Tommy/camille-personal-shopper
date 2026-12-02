@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Camille_PS_Language {
 
-	const DOMAIN = 'camille-personal-shopper';
+	const DOMAIN = 'pinci-fashion-shopping-assistant';
 
 	/** User meta with the chosen language; absent = same as WordPress. */
 	const META = 'camille_ps_admin_language';
@@ -120,7 +120,7 @@ class Camille_PS_Language {
 	 */
 	public static function handle_choose() {
 		if ( ! current_user_can( Camille_PS_Admin::CAPABILITY ) ) {
-			wp_die( esc_html__( 'You are not allowed to change these settings.', 'camille-personal-shopper' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'pinci-fashion-shopping-assistant' ), 403 );
 		}
 		check_admin_referer( self::ACTION );
 		$language = isset( $_POST['language'] ) ? sanitize_key( wp_unslash( $_POST['language'] ) ) : '';
@@ -140,7 +140,7 @@ class Camille_PS_Language {
 	public static function render_switcher() {
 		$current = self::current();
 		$chosen  = self::chosen();
-		$label   = __( 'Plugin language', 'camille-personal-shopper' );
+		$label   = __( 'Plugin language', 'pinci-fashion-shopping-assistant' );
 		echo '<details class="camille-ps-language">';
 		echo '<summary aria-label="' . esc_attr( $label ) . '" title="' . esc_attr( $label ) . '">';
 		echo '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.6 9h17.2M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>';
@@ -149,7 +149,7 @@ class Camille_PS_Language {
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
 		wp_nonce_field( self::ACTION );
 		echo '<p class="camille-ps-kicker">' . esc_html( $label ) . '</p>';
-		echo '<button type="submit" name="language" value=""' . ( '' === $chosen ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Same as WordPress', 'camille-personal-shopper' ) . '</button>';
+		echo '<button type="submit" name="language" value=""' . ( '' === $chosen ? ' aria-current="true"' : '' ) . '>' . esc_html__( 'Same as WordPress', 'pinci-fashion-shopping-assistant' ) . '</button>';
 		foreach ( self::NAMES as $code => $name ) {
 			echo '<button type="submit" name="language" value="' . esc_attr( $code ) . '" lang="' . esc_attr( $code ) . '"' . ( $code === $chosen ? ' aria-current="true"' : '' ) . '>' . esc_html( $name ) . '</button>';
 		}

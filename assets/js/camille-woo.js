@@ -1,5 +1,5 @@
 /**
- * Camille chat button for WooCommerce shops (plugin "Camille – AI Personal Shopper").
+ * Camille chat button for WooCommerce shops (plugin "Pinci AI Fashion Shopping Assistant").
  *
  * Copy of the MODE A part of Pinci-Backend/extensions/camille-widget/assets/camille.js
  * (git blob bec5da93585d60d43857e2117cf6e6f80f85ccc9, 2026-11-24), adapted to WordPress:
@@ -29,7 +29,6 @@
     var common = {
       floatCta: 'Personal Shopper',
       overlayLabel: p + ' — personal shopper',
-      widgetPoweredBy: 'Powered by Pinci.ai',
     };
     var byLang = {
       it: {
@@ -641,11 +640,6 @@
     headerTitle.style.cssText =
       'min-width:0;flex:1;color:#fff;font-weight:700;font-size:14px;line-height:1.25;';
 
-    var headerPowered = document.createElement('span');
-    headerPowered.textContent = wT.widgetPoweredBy;
-    headerPowered.setAttribute('aria-hidden', 'true');
-    headerPowered.style.cssText = 'color:#fff;font-size:10px;white-space:nowrap;flex-shrink:0;line-height:1.2;';
-
     var headerClose = document.createElement('button');
     headerClose.type = 'button';
     headerClose.setAttribute('aria-label', wT.closeChat);
@@ -667,7 +661,6 @@
 
     header.appendChild(dragHandle);
     header.appendChild(headerTitle);
-    header.appendChild(headerPowered);
     header.appendChild(headerClose);
     applyHeaderStyle();
 

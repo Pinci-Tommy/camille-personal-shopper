@@ -11,11 +11,11 @@ T = {
  'Les tâches en arrière-plan de WooCommerce (Action Scheduler) ne sont pas disponibles. Mettez à jour WooCommerce et réessayez.',
  'Die Hintergrundaufgaben von WooCommerce (Action Scheduler) sind nicht verfügbar. Aktualisiere WooCommerce und versuche es erneut.',
  'Las tareas en segundo plano de WooCommerce (Action Scheduler) no están disponibles. Actualiza WooCommerce e inténtalo de nuevo.'),
-'Camille – AI Personal Shopper needs WooCommerce. Install and activate WooCommerce to use it.': (
- 'Camille – AI Personal Shopper richiede WooCommerce. Installa e attiva WooCommerce per usarlo.',
- 'Camille – AI Personal Shopper nécessite WooCommerce. Installez et activez WooCommerce pour l’utiliser.',
- 'Camille – AI Personal Shopper benötigt WooCommerce. Installiere und aktiviere WooCommerce.',
- 'Camille – AI Personal Shopper necesita WooCommerce. Instala y activa WooCommerce para usarlo.'),
+'Pinci AI Fashion Shopping Assistant needs WooCommerce. Install and activate WooCommerce to use it.': (
+ 'Pinci AI Fashion Shopping Assistant richiede WooCommerce. Installa e attiva WooCommerce per usarlo.',
+ 'Pinci AI Fashion Shopping Assistant nécessite WooCommerce. Installez et activez WooCommerce pour l’utiliser.',
+ 'Pinci AI Fashion Shopping Assistant benötigt WooCommerce. Installiere und aktiviere WooCommerce.',
+ 'Pinci AI Fashion Shopping Assistant necesita WooCommerce. Instala y activa WooCommerce para usarlo.'),
 'Try with Camille': ('Prova con Camille', 'Essayer avec Camille', 'Mit Camille anprobieren', 'Probar con Camille'),
 'Ask Camille': ('Chiedi a Camille', 'Demander à Camille', 'Camille fragen', 'Preguntar a Camille'),
 'Camille': ('Camille', 'Camille', 'Camille', 'Camille'),
@@ -327,7 +327,7 @@ T = {
  'Comment Pinci traite ces données, combien de temps il les conserve et comment en demander l’accès ou l’effacement : %s.',
  'Wie Pinci diese Daten verarbeitet, wie lange sie gespeichert werden und wie du Auskunft oder Löschung verlangen kannst, erfährst du unter %s.',
  'Cómo trata Pinci estos datos, cuánto tiempo los conserva y cómo solicitar el acceso o la supresión: %s.'),
-'Camille – AI Personal Shopper': ('Camille – AI Personal Shopper', 'Camille – AI Personal Shopper', 'Camille – AI Personal Shopper', 'Camille – AI Personal Shopper'),
+'Pinci AI Fashion Shopping Assistant': ('Pinci AI Fashion Shopping Assistant', 'Pinci AI Fashion Shopping Assistant', 'Pinci AI Fashion Shopping Assistant', 'Pinci AI Fashion Shopping Assistant'),
 'Camille button': ('Pulsante Camille', 'Bouton Camille', 'Camille-Schaltfläche', 'Botón de Camille'),
 'A button that opens Camille, the AI personal shopper. On a product page it can open Camille with that product.': (
  'Un pulsante che apre Camille, la personal shopper AI. In una pagina prodotto può aprire Camille con quel prodotto.',
@@ -352,11 +352,11 @@ T = {
  'Camille con este producto (en páginas de producto)'),
 'The chat with Camille': ('La chat con Camille', 'La discussion avec Camille', 'Den Chat mit Camille', 'El chat con Camille'),
 # Kept in English: WordPress.org accepts the WooCommerce trademark only as "for WooCommerce".
-'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce': (
- 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
- 'Camille by Pinci – AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce'),
+'Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce': (
+ 'Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce',
+ 'Pinci AI Fashion Shopping Assistant & Virtual Try-On for WooCommerce'),
 'Camille is an AI fashion shopping assistant. She advises your customers in chat, suggests outfits from your catalog and shows them on the customer\'s own photo.': (
  'Camille è un\'assistente AI allo shopping per la moda. Consiglia i clienti in chat, propone outfit dal catalogo e li mostra sulla foto del cliente.',
  'Camille est une assistante d’achat IA pour la mode. Elle conseille vos clients en discussion, propose des tenues issues de votre catalogue et les montre sur la photo du client.',

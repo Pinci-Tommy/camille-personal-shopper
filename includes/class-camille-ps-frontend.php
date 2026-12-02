@@ -221,7 +221,7 @@ class Camille_PS_Frontend {
 		$mode    = 'chat' === $mode ? 'generic' : 'tryon';
 		$persona = Camille_PS_Persona::name();
 		/* translators: %s: name of the personal shopper (Camille unless the shop renamed her). */
-		$label = '' !== trim( $label ) ? $label : sprintf( 'tryon' === $mode ? __( 'Try with %s', 'camille-personal-shopper' ) : __( 'Ask %s', 'camille-personal-shopper' ), $persona );
+		$label = '' !== trim( $label ) ? $label : sprintf( 'tryon' === $mode ? __( 'Try with %s', 'pinci-fashion-shopping-assistant' ) : __( 'Ask %s', 'pinci-fashion-shopping-assistant' ), $persona );
 		return '<button type="button" class="camille-ps-open wp-element-button" data-camille-mode="' . esc_attr( $mode ) . '">' . esc_html( $label ) . '</button>';
 	}
 
@@ -253,7 +253,7 @@ class Camille_PS_Frontend {
 		register_block_type( CAMILLE_PS_DIR . 'blocks/camille-button' );
 		// Editor texts shipped in languages/ (the zip version; WordPress.org adds its own).
 		if ( function_exists( 'generate_block_asset_handle' ) ) {
-			wp_set_script_translations( generate_block_asset_handle( 'camille-personal-shopper/button', 'editorScript' ), 'camille-personal-shopper', CAMILLE_PS_DIR . 'languages' );
+			wp_set_script_translations( generate_block_asset_handle( 'camille-personal-shopper/button', 'editorScript' ), 'pinci-fashion-shopping-assistant', CAMILLE_PS_DIR . 'languages' );
 		}
 	}
 }

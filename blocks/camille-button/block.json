@@ -8,7 +8,7 @@
 	"icon": "format-chat",
 	"description": "A button that opens Camille, the AI personal shopper. On a product page it can open Camille with that product.",
 	"keywords": [ "camille", "personal shopper", "chat", "try on" ],
-	"textdomain": "camille-personal-shopper",
+	"textdomain": "pinci-fashion-shopping-assistant",
 	"attributes": {
 		"label": { "type": "string", "default": "" },
 		"mode": { "type": "string", "enum": [ "tryon", "chat" ], "default": "tryon" }

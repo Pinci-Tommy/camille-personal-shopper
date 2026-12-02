@@ -92,7 +92,7 @@ class Camille_PS_Privacy {
 	 */
 	public static function register_eraser( $erasers ) {
 		$erasers['camille-personal-shopper'] = array(
-			'eraser_friendly_name' => __( 'Camille – AI Personal Shopper', 'camille-personal-shopper' ),
+			'eraser_friendly_name' => __( 'Pinci AI Fashion Shopping Assistant', 'pinci-fashion-shopping-assistant' ),
 			'callback'             => array( __CLASS__, 'erase_personal_data' ),
 		);
 		return $erasers;
@@ -118,11 +118,11 @@ class Camille_PS_Privacy {
 		}
 		if ( true === self::delete_customer_data( $user->ID ) ) {
 			$answer['items_removed'] = true;
-			$answer['messages'][]    = __( 'The chats, virtual try-ons and saved outfits of this customer were deleted from Camille.', 'camille-personal-shopper' );
+			$answer['messages'][]    = __( 'The chats, virtual try-ons and saved outfits of this customer were deleted from Camille.', 'pinci-fashion-shopping-assistant' );
 			return $answer;
 		}
 		$answer['items_retained'] = true;
-		$answer['messages'][]     = __( 'Camille could not be reached. Try again in a few minutes.', 'camille-personal-shopper' );
+		$answer['messages'][]     = __( 'Camille could not be reached. Try again in a few minutes.', 'pinci-fashion-shopping-assistant' );
 		return $answer;
 	}
 
@@ -133,18 +133,18 @@ class Camille_PS_Privacy {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text  = '<p class="privacy-policy-tutorial">' . esc_html__( 'Camille is provided by Pinci (Instamark S.r.l.). The text below is a suggestion: adapt it to your shop.', 'camille-personal-shopper' ) . '</p>';
-		$text .= '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'camille-personal-shopper' ) . ' </strong>';
-		$text .= esc_html__( 'This shop offers Camille, an AI personal shopper provided by Pinci (Instamark S.r.l., Italy). When you open the chat, it is loaded from pinci.ai and what you write, the photos you choose to upload for the virtual try-on and the products you look at are processed by Pinci to answer you and to show the products on your photo. The chat does not receive your name, email or orders from this shop. If you are logged in to your account, it receives only the number of the account, so that the usage limits of this shop follow you on every device.', 'camille-personal-shopper' ) . '</p>';
-		$text .= '<p>' . esc_html__( 'If you are logged in, the outfits you try on are kept for 4 months under "My outfits" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too.', 'camille-personal-shopper' ) . '</p>';
+		$text  = '<p class="privacy-policy-tutorial">' . esc_html__( 'Camille is provided by Pinci (Instamark S.r.l.). The text below is a suggestion: adapt it to your shop.', 'pinci-fashion-shopping-assistant' ) . '</p>';
+		$text .= '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'pinci-fashion-shopping-assistant' ) . ' </strong>';
+		$text .= esc_html__( 'This shop offers Camille, an AI personal shopper provided by Pinci (Instamark S.r.l., Italy). When you open the chat, it is loaded from pinci.ai and what you write, the photos you choose to upload for the virtual try-on and the products you look at are processed by Pinci to answer you and to show the products on your photo. The chat does not receive your name, email or orders from this shop. If you are logged in to your account, it receives only the number of the account, so that the usage limits of this shop follow you on every device.', 'pinci-fashion-shopping-assistant' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'If you are logged in, the outfits you try on are kept for 4 months under "My outfits" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too.', 'pinci-fashion-shopping-assistant' ) . '</p>';
 		$text .= '<p>' . wp_kses(
 			sprintf(
 				/* translators: %s: link to the Pinci privacy policy. */
-				__( 'How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s.', 'camille-personal-shopper' ),
+				__( 'How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s.', 'pinci-fashion-shopping-assistant' ),
 				'<a href="https://pinci.ai/privacy#camille">pinci.ai/privacy</a>'
 			),
 			array( 'a' => array( 'href' => array() ) )
 		) . '</p>';
-		wp_add_privacy_policy_content( __( 'Camille – AI Personal Shopper', 'camille-personal-shopper' ), wp_kses_post( $text ) );
+		wp_add_privacy_policy_content( __( 'Pinci AI Fashion Shopping Assistant', 'pinci-fashion-shopping-assistant' ), wp_kses_post( $text ) );
 	}
 }

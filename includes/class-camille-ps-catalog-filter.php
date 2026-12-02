@@ -316,8 +316,8 @@ class Camille_PS_Catalog_Filter {
 		woocommerce_wp_checkbox(
 			array(
 				'id'          => self::META,
-				'label'       => __( 'Camille', 'camille-personal-shopper' ),
-				'description' => __( 'Do not show this product to Camille (she forgets it within a few minutes)', 'camille-personal-shopper' ),
+				'label'       => __( 'Camille', 'pinci-fashion-shopping-assistant' ),
+				'description' => __( 'Do not show this product to Camille (she forgets it within a few minutes)', 'pinci-fashion-shopping-assistant' ),
 				'cbvalue'     => 'yes',
 			)
 		);
@@ -345,8 +345,8 @@ class Camille_PS_Catalog_Filter {
 	 * @return array
 	 */
 	public static function bulk_actions( $actions ) {
-		$actions['camille_ps_exclude'] = __( 'Hide from Camille', 'camille-personal-shopper' );
-		$actions['camille_ps_include'] = __( 'Show to Camille', 'camille-personal-shopper' );
+		$actions['camille_ps_exclude'] = __( 'Hide from Camille', 'pinci-fashion-shopping-assistant' );
+		$actions['camille_ps_include'] = __( 'Show to Camille', 'pinci-fashion-shopping-assistant' );
 		return $actions;
 	}
 
@@ -397,10 +397,10 @@ class Camille_PS_Catalog_Filter {
 		// phpcs:enable
 		$text = 'hidden' === $kind
 			/* translators: %d: number of products. */
-			? _n( '%d product hidden from Camille. Camille is updated within a few minutes.', '%d products hidden from Camille. Camille is updated within a few minutes.', $count, 'camille-personal-shopper' )
+			? _n( '%d product hidden from Camille. Camille is updated within a few minutes.', '%d products hidden from Camille. Camille is updated within a few minutes.', $count, 'pinci-fashion-shopping-assistant' )
 			/* translators: %d: number of products. */
-			: _n( '%d product shown to Camille again. Camille is updated within a few minutes.', '%d products shown to Camille again. Camille is updated within a few minutes.', $count, 'camille-personal-shopper' );
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( $text, $count ) ) . ' <a href="' . esc_url( Camille_PS_Admin::page_url() . '#camille-ps-catalog' ) . '">' . esc_html__( 'Open Camille', 'camille-personal-shopper' ) . '</a></p></div>';
+			: _n( '%d product shown to Camille again. Camille is updated within a few minutes.', '%d products shown to Camille again. Camille is updated within a few minutes.', $count, 'pinci-fashion-shopping-assistant' );
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( $text, $count ) ) . ' <a href="' . esc_url( Camille_PS_Admin::page_url() . '#camille-ps-catalog' ) . '">' . esc_html__( 'Open Camille', 'pinci-fashion-shopping-assistant' ) . '</a></p></div>';
 	}
 
 	/**
@@ -412,7 +412,7 @@ class Camille_PS_Catalog_Filter {
 	 */
 	public static function post_state( $states, $post ) {
 		if ( $post instanceof WP_Post && 'product' === $post->post_type && 'yes' === get_post_meta( $post->ID, self::META, true ) ) {
-			$states['camille_ps_excluded'] = __( 'Hidden from Camille', 'camille-personal-shopper' );
+			$states['camille_ps_excluded'] = __( 'Hidden from Camille', 'pinci-fashion-shopping-assistant' );
 		}
 		return $states;
 	}

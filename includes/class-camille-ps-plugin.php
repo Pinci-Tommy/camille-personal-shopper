@@ -44,7 +44,7 @@ class Camille_PS_Plugin {
 	 * Translations shipped with the plugin (the zip version; WordPress.org adds its own).
 	 */
 	public static function load_textdomain() {
-		load_plugin_textdomain( 'camille-personal-shopper', false, dirname( plugin_basename( CAMILLE_PS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'pinci-fashion-shopping-assistant', false, dirname( plugin_basename( CAMILLE_PS_FILE ) ) . '/languages' );
 		Camille_PS_Language::reload();
 	}
 
@@ -53,7 +53,7 @@ class Camille_PS_Plugin {
 	 */
 	public static function missing_woocommerce_notice() {
 		if ( current_user_can( 'activate_plugins' ) ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Camille – AI Personal Shopper needs WooCommerce. Install and activate WooCommerce to use it.', 'camille-personal-shopper' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Pinci AI Fashion Shopping Assistant needs WooCommerce. Install and activate WooCommerce to use it.', 'pinci-fashion-shopping-assistant' ) . '</p></div>';
 		}
 	}
 

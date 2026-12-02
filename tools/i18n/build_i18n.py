@@ -20,7 +20,7 @@ def header(lang, plural):
     h = {'Project-Id-Version': 'Camille - AI Personal Shopper 0.1.0', 'Report-Msgid-Bugs-To': 'support@pinci.ai',
          'POT-Creation-Date': DATE, 'PO-Revision-Date': DATE, 'Last-Translator': 'Instamark S.r.l.',
          'Language-Team': '', 'Language': lang, 'MIME-Version': '1.0', 'Content-Type': 'text/plain; charset=UTF-8',
-         'Content-Transfer-Encoding': '8bit', 'Plural-Forms': plural, 'X-Domain': 'camille-personal-shopper'}
+         'Content-Transfer-Encoding': '8bit', 'Plural-Forms': plural, 'X-Domain': 'pinci-fashion-shopping-assistant'}
     return ''.join(f'{k}: {v}\n' for k, v in h.items())
 
 def write_po(path, lang, plural, idx):
@@ -78,7 +78,7 @@ def write_mo(path, catalog, lang, plural):
     data += struct.pack(f'{len(koffsets)}i', *koffsets) + struct.pack(f'{len(voffsets)}i', *voffsets) + ids + strs
     open(path, 'wb').write(data)
 
-base = f'{plugin}/languages/camille-personal-shopper'
+base = f'{plugin}/languages/pinci-fashion-shopping-assistant'
 write_po(base + '.pot', '', 'nplurals=INTEGER; plural=EXPRESSION;', None)
 js_files = sorted({f for s in strings for f in s['js']})
 for lang, idx, plural in LOCALES:

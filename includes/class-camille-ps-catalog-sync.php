@@ -44,7 +44,7 @@ class Camille_PS_Catalog_Sync {
 	 */
 	public static function start() {
 		if ( ! function_exists( 'as_enqueue_async_action' ) ) {
-			return new WP_Error( 'camille_ps_no_scheduler', __( 'WooCommerce background tasks (Action Scheduler) are not available. Update WooCommerce and try again.', 'camille-personal-shopper' ) );
+			return new WP_Error( 'camille_ps_no_scheduler', __( 'WooCommerce background tasks (Action Scheduler) are not available. Update WooCommerce and try again.', 'pinci-fashion-shopping-assistant' ) );
 		}
 		self::cancel();
 		$result = Camille_PS_API::signed( 'POST', '/v1/shop/catalog/start', array( 'currency' => get_woocommerce_currency() ) );
