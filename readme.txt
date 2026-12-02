@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.3
+Stable tag: 0.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.6.4 =
+* The "AI simulation" caption in the fullscreen viewer is easier to read on light photos.
 
 = 0.6.3 =
 * Try-on images opened full screen show an "AI simulation" caption, so shoppers know the picture was made with AI.

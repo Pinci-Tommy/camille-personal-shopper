@@ -935,11 +935,11 @@
         'position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;' +
         'border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:30px;line-height:44px;' +
         'cursor:pointer;padding:0;font-family:system-ui,sans-serif;';
-      /* AI disclosure sent by the iframe ("AI simulation"), shown under the image. */
+      /* AI disclosure sent by the iframe ("AI simulation"), shown under the image; dark so it reads on light photos. */
       var caption = document.createElement('div');
       caption.style.cssText =
         'position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);' +
-        'padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;' +
+        'padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;' +
         'line-height:1.3;font-family:system-ui,sans-serif;white-space:nowrap;pointer-events:none;';
       caption.style.display = 'none';
       root.appendChild(img);
