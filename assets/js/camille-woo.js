@@ -711,25 +711,98 @@
       return document.querySelector('.summary.entry-summary');
     }
 
+    /* The URL the iframe shows. iframe.src keeps the first URL once a mode switch has gone
+       through location.replace, so the current one is tracked here. */
+    var iframeUrl = '';
+
     function getIframeMode() {
-      if (!iframe.src) {
+      if (!iframeUrl) {
         return '';
       }
       try {
-        return new URL(iframe.src, PINCI_BASE).searchParams.get('mode') || '';
+        return new URL(iframeUrl, PINCI_BASE).searchParams.get('mode') || '';
       } catch (e) {
         return '';
       }
     }
 
+    function loadIframeUrl(url) {
+      var isFirstLoad = !iframeUrl;
+      iframeUrl = url;
+      if (isFirstLoad) {
+        iframe.src = url;
+        return;
+      }
+      /* A second src change adds a step to the browser history: back would then switch the
+         chat between conversations instead of closing it. replace() leaves no step. */
+      try {
+        iframe.contentWindow.location.replace(url);
+      } catch (e) {
+        iframe.src = url;
+      }
+    }
+
     /** Loads the iframe for `mode` unless it already shows that conversation; true if (re)loaded. */
     function ensureIframeMode(mode) {
-      var needLoad = !iframe.src || getIframeMode() !== mode;
+      var needLoad = !iframeUrl || getIframeMode() !== mode;
       if (needLoad) {
-        iframe.src = buildDemoIframeSrc(mode);
+        loadIframeUrl(buildDemoIframeSrc(mode));
       }
       return needLoad;
     }
+
+    /* ---- Browser back closes the chat (mobile) ----
+       On a phone the chat covers the page, so shoppers press back to leave it and end up off
+       the site. Opening the chat adds one history step with the same URL: back removes that
+       step and only closes the chat. Closing it another way removes the step too. */
+    var HISTORY_MARKER = 'pinciCamilleChat';
+    var hasHistoryStep = false;
+
+    function isOwnHistoryStep(state) {
+      return !!state && typeof state === 'object' && state[HISTORY_MARKER] === true;
+    }
+
+    function addHistoryStep() {
+      if (hasHistoryStep || !isMobile()) return;
+      try {
+        /* After a reload on our own step, reuse it rather than stacking a second one. */
+        if (isOwnHistoryStep(window.history.state)) {
+          hasHistoryStep = true;
+          return;
+        }
+        /* Keep the theme's own state (collection filters read it on back and forward). */
+        var current = window.history.state;
+        var state = {};
+        if (current && typeof current === 'object') {
+          Object.keys(current).forEach(function (key) {
+            state[key] = current[key];
+          });
+        }
+        state[HISTORY_MARKER] = true;
+        window.history.pushState(state, '');
+        hasHistoryStep = true;
+      } catch (e) {
+        /* History not available (sandboxed page): the chat still closes with the X. */
+        hasHistoryStep = false;
+      }
+    }
+
+    function removeHistoryStep() {
+      if (!hasHistoryStep) return;
+      hasHistoryStep = false;
+      try {
+        if (isOwnHistoryStep(window.history.state)) window.history.back();
+      } catch (e) {
+        /* History not available: the extra step only costs one more back press. */
+      }
+    }
+
+    window.addEventListener('popstate', function (ev) {
+      if (!hasHistoryStep || isOwnHistoryStep(ev.state)) return;
+      /* Our step is gone: the shopper pressed back. Close without stepping back again. */
+      hasHistoryStep = false;
+      if (isOpen) closeWidget();
+    });
 
     /**
      * mode: which conversation to show ('generic' | 'tryon').
@@ -748,6 +821,7 @@
       });
       applyOverlayStyle(true, !wasOpen);
       applyFloatingPillStyle(true);
+      if (!wasOpen) addHistoryStep();
       if (useBelowHeader) {
         setTimeout(relayoutForViewport, 0);
         setTimeout(relayoutForViewport, 200);
@@ -765,6 +839,7 @@
       lastOpenWithProduct = false;
       applyOverlayStyle(false);
       applyFloatingPillStyle(false);
+      removeHistoryStep();
     }
 
     /* ---- Swipe down / right on the header to dismiss (mobile) ---- */
