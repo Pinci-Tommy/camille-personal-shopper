@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.6
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,7 @@ Camille works with credits. A new shop gets 300 free credits, and more credits a
 
 This plugin connects your shop to **Pinci**, the service that runs Camille, provided by Instamark S.r.l. (Italy). Without it the plugin does nothing. Data is exchanged as follows:
 
-* **When you connect the shop** (WooCommerce > Camille), the plugin sends the email of your Pinci account, your site address, the site name and the admin language to `https://woo.pinci.ai`, which emails you a confirmation code.
+* **When you connect the shop** (WooCommerce > Camille), the plugin sends the email of your Pinci account, your site address, the site name and the admin language to `https://woo.pinci.ai`, which emails you a confirmation code. To connect, you accept the Camille Terms of Service and the Data Processing Agreement: with the code, the plugin sends your acceptance, the IP address and user agent of your browser and your WordPress user number. Pinci records them with the email of your account, the date and time and the version of the documents, as proof of the acceptance. The same happens when you accept a new version of the documents in WooCommerce > Camille.
 * **When the catalog is synced** (when you press the button, every night, and a few minutes after you change a product), the plugin sends the published products you chose for Camille (WooCommerce > Camille) to `https://woo.pinci.ai`: name, description, categories, tags, brand, attributes, prices, stock status and product address. It also sends a copy of each product photo, read from your site's disk and reduced to at most 1600 pixels, once per photo (again only if the photo is replaced), in the background after the sync. Camille uses these copies to study the products and for the virtual try-on, so no firewall, CDN or bot protection of your hosting can block them. When the first copy is over, the plugin tells the service once, so Camille can email you that she is ready. A photo that cannot be read from disk is sent by its address on your site. These are public data of your shop. No order, customer or personal data is sent.
 * **When you save the billing details** (company name, VAT number, address, SDI code or PEC, invoice email), the plugin sends them to `https://woo.pinci.ai`. Instamark S.r.l. uses them only to invoice your credit purchases.
 * **When you customise the personal shopper**, the plugin sends the name, the gender and, if you upload one, the photo you chose to `https://woo.pinci.ai`.
@@ -64,6 +64,8 @@ This plugin connects your shop to **Pinci**, the service that runs Camille, prov
 * **When a user account is deleted on your site** (or you erase a user's personal data in Tools > Erase Personal Data), the plugin sends the user number to `https://woo.pinci.ai`, which deletes that customer's chats, try-ons and saved outfits.
 
 Pinci terms of use: https://pinci.ai/terms
+Camille Terms of Service: https://pinci.ai/terms-camille
+Data Processing Agreement: https://pinci.ai/dpa
 Pinci privacy policy: https://pinci.ai/privacy
 
 The plugin adds a suggested paragraph to your privacy policy guide (Settings > Privacy).
@@ -120,6 +122,9 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.7.0 =
+* To connect the shop you accept the Camille Terms of Service and the Data Processing Agreement. A shop that has not accepted the current version sees a short form in WooCommerce > Camille, and Camille is paused on the shop until it is accepted.
 
 = 0.6.6 =
 * On phones, the browser back button closes the chat and keeps the shopper on your page, instead of leaving it.

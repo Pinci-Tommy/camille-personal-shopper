@@ -318,6 +318,8 @@ body.camille-ps-screen #wpfooter { color: #5e574d; }
 	font-family: var(--cps-serif);
 }
 .camille-ps .camille-ps-inline-form { margin-top: 8px; }
+.camille-ps .camille-ps-legal label { display: inline-flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.camille-ps .camille-ps-legal input[type="checkbox"] { margin-top: 3px; }
 .camille-ps .camille-ps-facts { border-collapse: collapse; margin: 4px 0 0; }
 .camille-ps .camille-ps-facts th,
 .camille-ps .camille-ps-facts td {

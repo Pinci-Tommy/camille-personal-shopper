@@ -863,4 +863,60 @@ T = {
  'Camille n’est pas joignable. Réessayez dans quelques minutes.',
  'Camille ist nicht erreichbar. Versuch es in ein paar Minuten noch einmal.',
  'No se puede contactar con Camille. Inténtalo de nuevo en unos minutos.'),
+# Camille terms + DPA acceptance (0.7.0).
+'I accept the %1$s and the %2$s.': (
+ 'Accetto i %1$s e l’%2$s.',
+ 'J’accepte les %1$s et l’%2$s.',
+ 'Ich akzeptiere die %1$s und den %2$s.',
+ 'Acepto los %1$s y el %2$s.'),
+'Camille Terms of Service': (
+ 'Termini di servizio di Camille',
+ 'Conditions d’utilisation de Camille',
+ 'Nutzungsbedingungen von Camille',
+ 'Términos del servicio de Camille'),
+'Data Processing Agreement': (
+ 'Accordo sul trattamento dei dati',
+ 'Accord de traitement des données',
+ 'Auftragsverarbeitungsvertrag',
+ 'Acuerdo de tratamiento de datos'),
+"How Pinci handles your data and your customers' data: %s.": (
+ 'Come Pinci tratta i tuoi dati e quelli dei tuoi clienti: %s.',
+ 'Comment Pinci traite vos données et celles de vos clients : %s.',
+ 'Wie Pinci deine Daten und die deiner Kunden verarbeitet: %s.',
+ 'Cómo trata Pinci tus datos y los de tus clientes: %s.'),
+'privacy policy': (
+ 'informativa sulla privacy',
+ 'politique de confidentialité',
+ 'Datenschutzerklärung',
+ 'política de privacidad'),
+'Accept the Camille terms to continue': (
+ 'Accetta i termini di Camille per continuare',
+ 'Acceptez les conditions de Camille pour continuer',
+ 'Akzeptiere die Bedingungen von Camille, um fortzufahren',
+ 'Acepta los términos de Camille para continuar'),
+'Camille is paused on your shop until you accept the Camille Terms of Service and the Data Processing Agreement. Your catalog and settings are kept.': (
+ 'Camille è in pausa sul tuo negozio finché non accetti i Termini di servizio di Camille e l’Accordo sul trattamento dei dati. Catalogo e impostazioni restano salvati.',
+ 'Camille est en pause sur votre boutique tant que vous n’avez pas accepté les Conditions d’utilisation de Camille et l’Accord de traitement des données. Votre catalogue et vos réglages sont conservés.',
+ 'Camille ist in deinem Shop pausiert, bis du die Nutzungsbedingungen von Camille und den Auftragsverarbeitungsvertrag akzeptierst. Katalog und Einstellungen bleiben erhalten.',
+ 'Camille está en pausa en tu tienda hasta que aceptes los Términos del servicio de Camille y el Acuerdo de tratamiento de datos. Tu catálogo y tus ajustes se conservan.'),
+'Accept and continue': (
+ 'Accetta e continua',
+ 'Accepter et continuer',
+ 'Akzeptieren und fortfahren',
+ 'Aceptar y continuar'),
+'Tick the box to accept the Camille Terms of Service and the Data Processing Agreement.': (
+ 'Spunta la casella per accettare i Termini di servizio di Camille e l’Accordo sul trattamento dei dati.',
+ 'Cochez la case pour accepter les Conditions d’utilisation de Camille et l’Accord de traitement des données.',
+ 'Setze das Häkchen, um die Nutzungsbedingungen von Camille und den Auftragsverarbeitungsvertrag zu akzeptieren.',
+ 'Marca la casilla para aceptar los Términos del servicio de Camille y el Acuerdo de tratamiento de datos.'),
+'Pinci could not record your acceptance of the terms. Try again from the same browser, or contact support@pinci.ai.': (
+ 'Pinci non è riuscita a registrare la tua accettazione dei termini. Riprova dallo stesso browser o scrivi a support@pinci.ai.',
+ 'Pinci n’a pas pu enregistrer votre acceptation des conditions. Réessayez depuis le même navigateur ou écrivez à support@pinci.ai.',
+ 'Pinci konnte deine Zustimmung zu den Bedingungen nicht speichern. Versuch es im selben Browser noch einmal oder schreib an support@pinci.ai.',
+ 'Pinci no ha podido registrar tu aceptación de los términos. Inténtalo de nuevo desde el mismo navegador o escribe a support@pinci.ai.'),
+'Thank you, you accepted the Camille terms.': (
+ 'Grazie, hai accettato i termini di Camille.',
+ 'Merci, vous avez accepté les conditions de Camille.',
+ 'Danke, du hast die Bedingungen von Camille akzeptiert.',
+ 'Gracias, has aceptado los términos de Camille.'),
 }

@@ -221,6 +221,7 @@ class Camille_PS_API {
 			'hasBilling'      => ! empty( $result['body']['hasBilling'] ),
 			'classification'  => isset( $result['body']['classification'] ) && is_array( $result['body']['classification'] ) ? self::clean_classification( $result['body']['classification'] ) : null,
 			'shopperLimits'   => isset( $result['body']['shopperLimits'] ) && is_array( $result['body']['shopperLimits'] ) ? self::clean_shopper_limits( $result['body']['shopperLimits'] ) : null,
+			'legal'           => Camille_PS_Legal::clean_status( $result['body']['legal'] ?? null ),
 		);
 		self::remember_status( $status );
 		self::ensure_widget_key();
@@ -280,7 +281,7 @@ class Camille_PS_API {
 	/**
 	 * Last known status. The storefront reads only this: it never calls the service.
 	 *
-	 * @return array{isDisabled?:bool,isActive?:bool,credits?:mixed,lastCatalogSync?:mixed,creditsUrl?:string,hasBilling?:bool,classification?:array|null,shopperLimits?:array|null,checkedAt?:int}
+	 * @return array{isDisabled?:bool,isActive?:bool,credits?:mixed,lastCatalogSync?:mixed,creditsUrl?:string,hasBilling?:bool,classification?:array|null,shopperLimits?:array|null,legal?:array|null,checkedAt?:int}
 	 */
 	public static function cached_status() {
 		$stored = get_option( self::STATUS_CACHE, array() );

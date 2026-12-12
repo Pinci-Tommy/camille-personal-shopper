@@ -327,6 +327,10 @@ class Camille_PS_Admin {
 			self::notice( 'error', __( 'The code has expired. Please ask for a new one.', 'pinci-fashion-shopping-assistant' ) );
 			self::back();
 		}
+		if ( ! Camille_PS_Legal::is_ticked( $post ) ) {
+			self::notice( 'error', __( 'Tick the box to accept the Camille Terms of Service and the Data Processing Agreement.', 'pinci-fashion-shopping-assistant' ) );
+			self::back();
+		}
 		if ( 6 !== strlen( $code ) ) {
 			self::notice( 'error', __( 'The code has 6 digits.', 'pinci-fashion-shopping-assistant' ) );
 			self::back();
@@ -334,10 +338,15 @@ class Camille_PS_Admin {
 		$result = Camille_PS_API::post_public(
 			'/v1/connect/verify',
 			array(
-				'attemptId' => $pending['attempt_id'],
-				'code'      => $code,
+				'attemptId'       => $pending['attempt_id'],
+				'code'            => $code,
+				'legalAcceptance' => Camille_PS_Legal::evidence(),
 			)
 		);
+		if ( Camille_PS_Legal::is_refused( $result ) ) {
+			self::notice( 'error', __( 'Pinci could not record your acceptance of the terms. Try again from the same browser, or contact support@pinci.ai.', 'pinci-fashion-shopping-assistant' ) );
+			self::back();
+		}
 		if ( is_wp_error( $result ) || 200 !== $result['code'] || ! isset( $result['body']['status'] ) ) {
 			self::notice( 'error', Camille_PS_API::error_message( $result ) );
 			self::back();
@@ -684,6 +693,12 @@ class Camille_PS_Admin {
 			echo '</div></div>';
 			return;
 		}
+		if ( Camille_PS_Legal::needs_acceptance( $status ) ) {
+			echo '<div class="camille-ps-connect">';
+			Camille_PS_Legal::render_panel( admin_url( 'admin-post.php' ) );
+			echo '</div></div>';
+			return;
+		}
 		$tab = self::current_tab();
 		echo '<div class="camille-ps-layout">';
 		self::render_nav( $tab );
@@ -880,6 +895,7 @@ class Camille_PS_Admin {
 				static function () {
 					echo '<p><label for="camille-ps-code">' . esc_html__( 'Code', 'pinci-fashion-shopping-assistant' ) . '</label><br>';
 					echo '<input type="text" id="camille-ps-code" name="code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="one-time-code" required class="camille-ps-code"></p>';
+					Camille_PS_Legal::render_checkbox();
 					submit_button( __( 'Connect the shop', 'pinci-fashion-shopping-assistant' ), 'primary', 'submit', false );
 				}
 			);

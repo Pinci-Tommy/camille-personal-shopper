@@ -46,7 +46,8 @@ class Camille_PS_Frontend {
 			return false;
 		}
 		$status = Camille_PS_API::cached_status();
-		if ( ! empty( $status['isDisabled'] ) || empty( $status['isActive'] ) ) {
+		// Without the current terms accepted Pinci refuses the chat: no button that cannot answer.
+		if ( ! empty( $status['isDisabled'] ) || empty( $status['isActive'] ) || Camille_PS_Legal::needs_acceptance( $status ) ) {
 			return false;
 		}
 		switch ( Camille_PS_Options::settings()['visibility'] ) {

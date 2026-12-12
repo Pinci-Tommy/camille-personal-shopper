@@ -32,6 +32,7 @@ class Camille_PS_Plugin {
 		Camille_PS_Privacy::init();
 		if ( is_admin() ) {
 			Camille_PS_Admin::init();
+			Camille_PS_Legal::init();
 			Camille_PS_Catalog_Filter::init();
 			Camille_PS_Customers::init();
 			Camille_PS_Activity::init();
