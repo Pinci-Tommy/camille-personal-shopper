@@ -71,10 +71,25 @@ class Camille_PS_Legal {
 	}
 
 	/**
+	 * Whether the chat is paused: not accepted and no grace period left. A shop connected before the
+	 * acceptance went live keeps Camille on until the grace ends, so updating the plugin stops nothing.
+	 *
+	 * @param array $status Last known status.
+	 * @return bool
+	 */
+	public static function is_chat_paused( array $status ) {
+		if ( ! self::needs_acceptance( $status ) ) {
+			return false;
+		}
+		$grace_until = isset( $status['legal']['graceUntil'] ) ? strtotime( (string) $status['legal']['graceUntil'] ) : false;
+		return false === $grace_until || $grace_until <= time();
+	}
+
+	/**
 	 * The legal status reported by the service, with only the fields the plugin uses.
 	 *
 	 * @param mixed $raw Answer field.
-	 * @return array{isAccepted:bool,currentVersion:string,acceptedVersion:string}|null
+	 * @return array{isAccepted:bool,currentVersion:string,acceptedVersion:string,graceUntil:string}|null
 	 */
 	public static function clean_status( $raw ) {
 		if ( ! is_array( $raw ) ) {
@@ -84,6 +99,7 @@ class Camille_PS_Legal {
 			'isAccepted'      => ! empty( $raw['isAccepted'] ),
 			'currentVersion'  => isset( $raw['currentVersion'] ) ? sanitize_text_field( (string) $raw['currentVersion'] ) : '',
 			'acceptedVersion' => isset( $raw['acceptedVersion'] ) ? sanitize_text_field( (string) $raw['acceptedVersion'] ) : '',
+			'graceUntil'      => isset( $raw['graceUntil'] ) ? sanitize_text_field( (string) $raw['graceUntil'] ) : '',
 		);
 	}
 
@@ -146,10 +162,14 @@ class Camille_PS_Legal {
 	 *
 	 * @param string $action_url Address of admin-post.php.
 	 */
-	public static function render_panel( $action_url ) {
+	public static function render_panel( $action_url, array $status = array() ) {
 		echo '<div class="camille-ps-card camille-ps-legal-panel">';
 		echo '<h2>' . esc_html__( 'Accept the Camille terms to continue', 'pinci-fashion-shopping-assistant' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Camille is paused on your shop until you accept the Camille Terms of Service and the Data Processing Agreement. Your catalog and settings are kept.', 'pinci-fashion-shopping-assistant' ) . '</p>';
+		if ( self::is_chat_paused( $status ) ) {
+			echo '<p>' . esc_html__( 'Camille is paused on your shop until you accept the Camille Terms of Service and the Data Processing Agreement. Your catalog and settings are kept.', 'pinci-fashion-shopping-assistant' ) . '</p>';
+		} else {
+			echo '<p>' . esc_html__( 'Camille stays on in your shop. To keep using her, accept the Camille Terms of Service and the Data Processing Agreement.', 'pinci-fashion-shopping-assistant' ) . '</p>';
+		}
 		echo '<form method="post" action="' . esc_url( $action_url ) . '">';
 		echo '<input type="hidden" name="action" value="camille_ps_accept_legal">';
 		wp_nonce_field( 'camille_ps_accept_legal' );

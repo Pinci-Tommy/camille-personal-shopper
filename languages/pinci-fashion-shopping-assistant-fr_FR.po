@@ -267,7 +267,7 @@ msgstr "Si vous êtes connecté, les tenues que vous essayez sont conservées 4 
 msgid "How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s."
 msgstr "Comment Pinci traite ces données, combien de temps il les conserve et comment en demander l’accès ou l’effacement : %s."
 
-#: includes/class-camille-ps-language.php:123 includes/class-camille-ps-activity.php:431 includes/class-camille-ps-legal.php:167 includes/class-camille-ps-admin.php:269
+#: includes/class-camille-ps-language.php:123 includes/class-camille-ps-activity.php:431 includes/class-camille-ps-legal.php:187 includes/class-camille-ps-admin.php:269
 msgid "You are not allowed to change these settings."
 msgstr "Vous n’avez pas l’autorisation de modifier ces réglages."
 
@@ -423,52 +423,56 @@ msgid "Ask %s"
 msgstr "Demander à %s"
 
 #. translators: 1: link to the Camille Terms of Service, 2: link to the Data Processing Agreement.
-#: includes/class-camille-ps-legal.php:122
+#: includes/class-camille-ps-legal.php:138
 #, php-format
 msgid "I accept the %1$s and the %2$s."
 msgstr "J’accepte les %1$s et l’%2$s."
 
 #. translators: 1: link to the Camille Terms of Service, 2: link to the Data Processing Agreement.
-#: includes/class-camille-ps-legal.php:123
+#: includes/class-camille-ps-legal.php:139
 msgid "Camille Terms of Service"
 msgstr "Conditions d’utilisation de Camille"
 
-#: includes/class-camille-ps-legal.php:124
+#: includes/class-camille-ps-legal.php:140
 msgid "Data Processing Agreement"
 msgstr "Accord de traitement des données"
 
 #. translators: %s: link to the Camille section of the Pinci privacy policy.
-#: includes/class-camille-ps-legal.php:137
+#: includes/class-camille-ps-legal.php:153
 #, php-format
 msgid "How Pinci handles your data and your customers' data: %s."
 msgstr "Comment Pinci traite vos données et celles de vos clients : %s."
 
 #. translators: %s: link to the Camille section of the Pinci privacy policy.
-#: includes/class-camille-ps-legal.php:138
+#: includes/class-camille-ps-legal.php:154
 msgid "privacy policy"
 msgstr "politique de confidentialité"
 
-#: includes/class-camille-ps-legal.php:151
+#: includes/class-camille-ps-legal.php:167
 msgid "Accept the Camille terms to continue"
 msgstr "Acceptez les conditions de Camille pour continuer"
 
-#: includes/class-camille-ps-legal.php:152
+#: includes/class-camille-ps-legal.php:169
 msgid "Camille is paused on your shop until you accept the Camille Terms of Service and the Data Processing Agreement. Your catalog and settings are kept."
 msgstr "Camille est en pause sur votre boutique tant que vous n’avez pas accepté les Conditions d’utilisation de Camille et l’Accord de traitement des données. Votre catalogue et vos réglages sont conservés."
 
-#: includes/class-camille-ps-legal.php:157
+#: includes/class-camille-ps-legal.php:171
+msgid "Camille stays on in your shop. To keep using her, accept the Camille Terms of Service and the Data Processing Agreement."
+msgstr "Camille reste active dans votre boutique. Pour continuer à l’utiliser, acceptez les Conditions d’utilisation de Camille et l’Accord de traitement des données."
+
+#: includes/class-camille-ps-legal.php:177
 msgid "Accept and continue"
 msgstr "Accepter et continuer"
 
-#: includes/class-camille-ps-legal.php:172 includes/class-camille-ps-admin.php:331
+#: includes/class-camille-ps-legal.php:192 includes/class-camille-ps-admin.php:331
 msgid "Tick the box to accept the Camille Terms of Service and the Data Processing Agreement."
 msgstr "Cochez la case pour accepter les Conditions d’utilisation de Camille et l’Accord de traitement des données."
 
-#: includes/class-camille-ps-legal.php:178 includes/class-camille-ps-admin.php:347
+#: includes/class-camille-ps-legal.php:198 includes/class-camille-ps-admin.php:347
 msgid "Pinci could not record your acceptance of the terms. Try again from the same browser, or contact support@pinci.ai."
 msgstr "Pinci n’a pas pu enregistrer votre acceptation des conditions. Réessayez depuis le même navigateur ou écrivez à support@pinci.ai."
 
-#: includes/class-camille-ps-legal.php:184
+#: includes/class-camille-ps-legal.php:204
 msgid "Thank you, you accepted the Camille terms."
 msgstr "Merci, vous avez accepté les conditions de Camille."
 

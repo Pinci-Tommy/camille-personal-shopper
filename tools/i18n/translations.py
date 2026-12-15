@@ -919,4 +919,9 @@ T = {
  'Merci, vous avez accepté les conditions de Camille.',
  'Danke, du hast die Bedingungen von Camille akzeptiert.',
  'Gracias, has aceptado los términos de Camille.'),
+"Camille stays on in your shop. To keep using her, accept the Camille Terms of Service and the Data Processing Agreement.": (
+ 'Camille resta attiva nel tuo negozio. Per continuare a usarla, accetta i Termini di servizio di Camille e l’Accordo sul trattamento dei dati.',
+ 'Camille reste active dans votre boutique. Pour continuer à l’utiliser, acceptez les Conditions d’utilisation de Camille et l’Accord de traitement des données.',
+ 'Camille bleibt in deinem Shop aktiv. Um sie weiter zu nutzen, akzeptiere die Nutzungsbedingungen von Camille und den Auftragsverarbeitungsvertrag.',
+ 'Camille sigue activa en tu tienda. Para seguir usándola, acepta los Términos del servicio de Camille y el Acuerdo de tratamiento de datos.'),
 }

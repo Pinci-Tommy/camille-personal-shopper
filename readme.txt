@@ -124,7 +124,7 @@ Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormora
 == Changelog ==
 
 = 0.7.0 =
-* To connect the shop you accept the Camille Terms of Service and the Data Processing Agreement. A shop that has not accepted the current version sees a short form in WooCommerce > Camille, and Camille is paused on the shop until it is accepted.
+* To connect the shop you accept the Camille Terms of Service and the Data Processing Agreement. A shop that has not accepted the current version sees a short form in WooCommerce > Camille, and Camille is paused on the shop until it is accepted. Shops connected before 0.7.0 keep Camille on until 16 March 2027, so they can update and accept without interruption.
 
 = 0.6.6 =
 * On phones, the browser back button closes the chat and keeps the shopper on your page, instead of leaving it.

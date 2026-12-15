@@ -695,7 +695,7 @@ class Camille_PS_Admin {
 		}
 		if ( Camille_PS_Legal::needs_acceptance( $status ) ) {
 			echo '<div class="camille-ps-connect">';
-			Camille_PS_Legal::render_panel( admin_url( 'admin-post.php' ) );
+			Camille_PS_Legal::render_panel( admin_url( 'admin-post.php' ), $status );
 			echo '</div></div>';
 			return;
 		}
