@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.8.0 =
+* Add-ons can add their own sections to WooCommerce > Camille (filter `camille_ps_admin_tabs`, action `camille_ps_admin_render_tab`).
 
 = 0.7.0 =
 * To connect the shop you accept the Camille Terms of Service and the Data Processing Agreement. A shop that has not accepted the current version sees a short form in WooCommerce > Camille, and Camille is paused on the shop until it is accepted. Shops connected before 0.7.0 keep Camille on until 16 March 2027, so they can update and accept without interruption.

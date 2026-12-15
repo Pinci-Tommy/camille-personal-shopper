@@ -724,10 +724,18 @@ class Camille_PS_Admin {
 			case Camille_PS_Activity::TAB_TRY_ONS:
 				Camille_PS_Activity::render_try_ons();
 				break;
-			default:
+			case self::TAB_CATALOG:
 				self::render_status( $connection, $status );
 				self::render_catalog();
 				self::render_products();
+				break;
+			default:
+				/**
+				 * Draws a section added by an add-on with the camille_ps_admin_tabs filter.
+				 *
+				 * @param string $tab Key of the open section.
+				 */
+				do_action( 'camille_ps_admin_render_tab', $tab );
 		}
 		echo '</div></div></div>';
 	}
@@ -746,7 +754,7 @@ class Camille_PS_Admin {
 	 * @return array<string,array<string,string>> Group title => tab => label.
 	 */
 	private static function tabs() {
-		return array(
+		$tabs = array(
 			__( 'Settings', 'pinci-fashion-shopping-assistant' ) => array(
 				self::TAB_CATALOG     => __( 'Status and catalog', 'pinci-fashion-shopping-assistant' ),
 				self::TAB_PERSONALIZE => __( 'Personalisation', 'pinci-fashion-shopping-assistant' ),
@@ -759,6 +767,48 @@ class Camille_PS_Admin {
 				Camille_PS_Activity::TAB_TRY_ONS       => __( 'Virtual try-ons', 'pinci-fashion-shopping-assistant' ),
 			),
 		);
+		/**
+		 * Filters the sections of WooCommerce > Camille, so an add-on can add its own.
+		 * The add-on draws its section on the camille_ps_admin_render_tab action.
+		 *
+		 * @param array<string,array<string,string>> $tabs Group title => section key => label.
+		 */
+		$filtered = apply_filters( 'camille_ps_admin_tabs', $tabs );
+		return is_array( $filtered ) ? self::clean_tabs( $filtered, $tabs ) : $tabs;
+	}
+
+	/**
+	 * Keeps the sections an add-on returned only if they are well formed, and never loses the built-in ones.
+	 *
+	 * @param array $filtered Value returned by the filter.
+	 * @param array $built_in Sections of the plugin.
+	 * @return array<string,array<string,string>>
+	 */
+	private static function clean_tabs( array $filtered, array $built_in ) {
+		$clean = array();
+		foreach ( $filtered as $group => $items ) {
+			if ( ! is_array( $items ) ) {
+				continue;
+			}
+			foreach ( $items as $tab => $label ) {
+				$key = sanitize_key( (string) $tab );
+				if ( '' !== $key && is_scalar( $label ) ) {
+					$clean[ (string) $group ][ $key ] = (string) $label;
+				}
+			}
+		}
+		foreach ( $built_in as $group => $items ) {
+			foreach ( $items as $tab => $label ) {
+				$is_kept = false;
+				foreach ( $clean as $kept_items ) {
+					$is_kept = $is_kept || isset( $kept_items[ $tab ] );
+				}
+				if ( ! $is_kept ) {
+					$clean[ $group ][ $tab ] = $label;
+				}
+			}
+		}
+		return $clean;
 	}
 
 	/**
