@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,14 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.10.0 =
+* New Sales section in WooCommerce > Camille: the paid orders that hold products proposed by Camille. A direct sale is a product opened from the chat and bought within 7 days; an assisted sale is a product Camille proposed and the customer bought within 30 days. Only the value of those products counts; the total of the orders is shown apart.
+* The figures are kept in hidden order data: nothing is shown in the order screen, in the emails or on the shop. Guests count only with consent to statistics cookies (WP Consent API or iubenda).
+* Add-ons can follow these sales with the `camille_ps_order_attributed` action.
+
+= 0.9.0 =
+* Add-ons can follow what logged-in customers do in the chat (chat opened, look created, try-on completed, product clicked) with the `camille_ps_event` action. The page reports these actions to your own site only when an add-on listens. They never contain chat texts, photos or body data.
 
 = 0.8.0 =
 * Deleting a second copy of the plugin (for example a zip uploaded under another folder name) no longer disconnects the shop or erases the settings of the copy that stays.

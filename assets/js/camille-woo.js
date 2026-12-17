@@ -1083,8 +1083,75 @@
         onIframeActivityState(ev.data);
       } else if (ev.data && ev.data.type === 'PINCI_OPEN_LIGHTBOX') {
         openLightbox(ev.data.url, ev.data.caption);
+      } else if (ev.data && ev.data.type === 'PINCI_CHAT_EVENT') {
+        onChatEvent(ev.data);
       }
     });
+
+    /* ---- Chat actions (PINCI_CHAT_EVENT) → camille:event on the page, and to the shop for add-ons ---- */
+    var CHAT_EVENTS = ['chat_opened', 'look_created', 'tryon_completed', 'product_clicked'];
+    function onChatEvent(data) {
+      if (CHAT_EVENTS.indexOf(data.event) === -1) return;
+      var productIds = Array.isArray(data.productIds)
+        ? data.productIds.filter(function (id) { return typeof id === 'string' && id.length <= 64; }).slice(0, 12)
+        : [];
+      var productUrl = typeof data.productUrl === 'string' ? data.productUrl.slice(0, 2048) : '';
+      var detail = { event: data.event, productIds: productIds, productUrl: productUrl };
+      try {
+        document.dispatchEvent(new CustomEvent('camille:event', { detail: detail }));
+      } catch (e) { /* very old browsers: the page event is skipped, the report below still runs */ }
+      if (detail.event === 'product_clicked') rememberGuestClick(productUrl);
+      var events = cfg.events;
+      if (!events || !events.url || !events.nonce) return;
+      var form = new FormData();
+      form.append('action', events.action);
+      form.append('nonce', events.nonce);
+      form.append('event', detail.event);
+      form.append('productIds', productIds.join(','));
+      form.append('productUrl', productUrl);
+      /* sendBeacon survives the page change of a product click. */
+      if (!(navigator.sendBeacon && navigator.sendBeacon(events.url, form))) {
+        fetch(events.url, { method: 'POST', body: form, credentials: 'same-origin', keepalive: true }).catch(function () {});
+      }
+    }
+
+    /* ---- Sales report for guests: a cookie of this shop, only with consent to statistics ---- */
+    function hasStatisticsConsent() {
+      try {
+        if (typeof window.wp_has_consent === 'function') return window.wp_has_consent('statistics') === true;
+        var iub = window._iub && window._iub.cs && window._iub.cs.consent;
+        if (iub && iub.purposes) return iub.purposes[4] === true || iub.purposes['4'] === true;
+      } catch (e) { /* consent tool not ready: treated as no consent */ }
+      return false;
+    }
+
+    function rememberGuestClick(productUrl) {
+      var ref = cfg.salesRef;
+      if (!ref || !ref.cookie || !productUrl || !hasStatisticsConsent()) return;
+      var path;
+      try {
+        var url = new URL(productUrl, window.location.href);
+        if (url.host !== window.location.host) return;
+        path = url.pathname;
+      } catch (e) { return; }
+      if (!/^\/[A-Za-z0-9\/%._-]{0,300}$/.test(path)) return;
+      var days = Number(ref.days) || 7;
+      var now = Math.floor(Date.now() / 1000);
+      var oldest = now - days * 86400;
+      var match = document.cookie.match(new RegExp('(?:^|; )' + ref.cookie + '=([^;]*)'));
+      var entries = [];
+      if (match) {
+        try { entries = decodeURIComponent(match[1]).split('~'); } catch (e) { entries = []; }
+      }
+      entries = entries.filter(function (entry) {
+        var parts = entry.split('|');
+        return parts.length === 2 && parts[0] !== path && Number(parts[1]) >= oldest;
+      });
+      entries.push(path + '|' + now);
+      var value = encodeURIComponent(entries.slice(-10).join('~'));
+      document.cookie = ref.cookie + '=' + value + '; path=/; max-age=' + days * 86400 + '; SameSite=Lax' +
+        (window.location.protocol === 'https:' ? '; Secure' : '');
+    }
 
     function mountProductButton() {
       if (document.getElementById('pinci-w-product-launch')) return;

@@ -724,6 +724,9 @@ class Camille_PS_Admin {
 			case Camille_PS_Activity::TAB_TRY_ONS:
 				Camille_PS_Activity::render_try_ons();
 				break;
+			case Camille_PS_Sales_Report::TAB:
+				Camille_PS_Sales_Report::render();
+				break;
 			case self::TAB_CATALOG:
 				self::render_status( $connection, $status );
 				self::render_catalog();
@@ -765,6 +768,7 @@ class Camille_PS_Admin {
 			__( 'Your customers', 'pinci-fashion-shopping-assistant' ) => array(
 				Camille_PS_Activity::TAB_CONVERSATIONS => __( 'Conversations', 'pinci-fashion-shopping-assistant' ),
 				Camille_PS_Activity::TAB_TRY_ONS       => __( 'Virtual try-ons', 'pinci-fashion-shopping-assistant' ),
+				Camille_PS_Sales_Report::TAB           => __( 'Sales', 'pinci-fashion-shopping-assistant' ),
 			),
 		);
 		/**

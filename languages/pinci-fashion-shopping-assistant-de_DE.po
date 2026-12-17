@@ -71,7 +71,7 @@ msgstr "Camille mit diesem Produkt (auf Produktseiten)"
 msgid "The chat with Camille"
 msgstr "Den Chat mit Camille"
 
-#: includes/class-camille-ps-customers.php:96 includes/class-camille-ps-customers.php:266 includes/class-camille-ps-customers.php:301 includes/class-camille-ps-catalog-filter.php:319 includes/class-camille-ps-admin.php:48 includes/class-camille-ps-admin.php:48 includes/class-camille-ps-admin.php:927
+#: includes/class-camille-ps-customers.php:96 includes/class-camille-ps-customers.php:266 includes/class-camille-ps-customers.php:301 includes/class-camille-ps-catalog-filter.php:319 includes/class-camille-ps-admin.php:48 includes/class-camille-ps-admin.php:48 includes/class-camille-ps-admin.php:981
 msgid "Camille"
 msgstr "Camille"
 
@@ -116,7 +116,7 @@ msgid "Chats stay available for about 30 days."
 msgstr "Chats bleiben etwa 30 Tage verfügbar."
 
 #. translators: %d: highest value allowed.
-#: includes/class-camille-ps-customers.php:136 includes/class-camille-ps-activity.php:274 includes/class-camille-ps-activity.php:338 includes/class-camille-ps-admin.php:759 includes/class-camille-ps-admin.php:1189
+#: includes/class-camille-ps-customers.php:136 includes/class-camille-ps-activity.php:274 includes/class-camille-ps-activity.php:338 includes/class-camille-ps-admin.php:770 includes/class-camille-ps-admin.php:1243
 msgid "Virtual try-ons"
 msgstr "Virtuelle Anproben"
 
@@ -229,11 +229,11 @@ msgstr "Camille öffnen"
 msgid "Hidden from Camille"
 msgstr "Vor Camille verborgen"
 
-#: includes/class-camille-ps-plugin.php:57
+#: includes/class-camille-ps-plugin.php:60
 msgid "Pinci AI Fashion Shopping Assistant needs WooCommerce. Install and activate WooCommerce to use it."
 msgstr "Pinci AI Fashion Shopping Assistant benötigt WooCommerce. Installiere und aktiviere WooCommerce."
 
-#: includes/class-camille-ps-privacy.php:95 includes/class-camille-ps-privacy.php:148
+#: includes/class-camille-ps-privacy.php:95 includes/class-camille-ps-privacy.php:149
 msgid "Pinci AI Fashion Shopping Assistant"
 msgstr "Pinci AI Fashion Shopping Assistant"
 
@@ -261,11 +261,103 @@ msgstr "Dieser Shop bietet Camille an, eine KI-Personal-Shopperin von Pinci (Ins
 msgid "If you are logged in, the outfits you try on are kept for 4 months under \"My outfits\" in the chat, with the links to the products, and you can delete each of them there. When your account on this shop is deleted, your chats and outfits are deleted by Pinci too."
 msgstr "Wenn du angemeldet bist, bleiben die Outfits, die du anprobierst, 4 Monate lang unter „Meine Outfits“ im Chat, mit den Links zu den Produkten, und du kannst jedes davon dort löschen. Wenn dein Konto in diesem Shop gelöscht wird, löscht Pinci auch deine Chats und Outfits."
 
+#: includes/class-camille-ps-privacy.php:140
+msgid "To know which sales come from Camille, the shop compares your orders with the products Camille proposed to you in the chat. If you are not logged in and you accept statistics cookies, a cookie of this shop (camille_ps_ref) remembers for 7 days the products you opened from the chat. This information stays on this shop and is not sent to Pinci."
+msgstr "Um zu wissen, welche Verkäufe von Camille kommen, vergleicht der Shop deine Bestellungen mit den Produkten, die Camille dir im Chat vorgeschlagen hat. Wenn du nicht angemeldet bist und Statistik-Cookies akzeptierst, merkt sich ein Cookie dieses Shops (camille_ps_ref) 7 Tage lang die Produkte, die du aus dem Chat geöffnet hast. Diese Informationen bleiben in diesem Shop und werden nicht an Pinci gesendet."
+
 #. translators: %s: link to the Pinci privacy policy.
-#: includes/class-camille-ps-privacy.php:143
+#: includes/class-camille-ps-privacy.php:144
 #, php-format
 msgid "How Pinci processes these data, how long it keeps them and how to ask for access or erasure: %s."
 msgstr "Wie Pinci diese Daten verarbeitet, wie lange sie gespeichert werden und wie du Auskunft oder Löschung verlangen kannst, erfährst du unter %s."
+
+#: includes/class-camille-ps-sales-report.php:133
+msgid "The paid orders that hold products proposed by Camille. Only the value of those products counts; the total of the orders is shown apart."
+msgstr "Die bezahlten Bestellungen mit Produkten, die Camille vorgeschlagen hat. Nur der Wert dieser Produkte zählt; die Summe der Bestellungen wird getrennt angezeigt."
+
+#: includes/class-camille-ps-sales-report.php:135
+msgid "Sales of Camille"
+msgstr "Verkäufe von Camille"
+
+#: includes/class-camille-ps-sales-report.php:137
+msgid "Direct sales"
+msgstr "Direkte Verkäufe"
+
+#: includes/class-camille-ps-sales-report.php:137
+msgid "Product opened from the chat and bought within 7 days."
+msgstr "Produkt aus dem Chat geöffnet und innerhalb von 7 Tagen gekauft."
+
+#: includes/class-camille-ps-sales-report.php:138
+msgid "Assisted sales"
+msgstr "Unterstützte Verkäufe"
+
+#: includes/class-camille-ps-sales-report.php:138
+msgid "Product proposed by Camille, not opened, bought within 30 days."
+msgstr "Produkt von Camille vorgeschlagen, nicht geöffnet, innerhalb von 30 Tagen gekauft."
+
+#: includes/class-camille-ps-sales-report.php:139
+msgid "Total of these orders"
+msgstr "Summe dieser Bestellungen"
+
+#: includes/class-camille-ps-sales-report.php:139
+msgid "With the other products, shipping and taxes of the same orders."
+msgstr "Mit den anderen Produkten, Versand und Steuern derselben Bestellungen."
+
+#: includes/class-camille-ps-sales-report.php:141
+msgid "Logged-in customers count fully. Guests count only for direct sales, and only if they accepted statistics cookies."
+msgstr "Angemeldete Kunden zählen immer. Gäste zählen nur für direkte Verkäufe, und nur wenn sie Statistik-Cookies akzeptiert haben."
+
+#. translators: %d: number of days.
+#: includes/class-camille-ps-sales-report.php:155
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Letzter %d Tag"
+msgstr[1] "Letzte %d Tage"
+
+#. translators: %s: number of orders.
+#: includes/class-camille-ps-sales-report.php:174
+#, php-format
+msgid "%s order"
+msgid_plural "%s orders"
+msgstr[0] "%s Bestellung"
+msgstr[1] "%s Bestellungen"
+
+#: includes/class-camille-ps-sales-report.php:187
+msgid "No sales of Camille in this period yet. When a customer buys a product Camille proposed, the order appears here."
+msgstr "Noch keine Verkäufe von Camille in diesem Zeitraum. Wenn ein Kunde ein von Camille vorgeschlagenes Produkt kauft, erscheint die Bestellung hier."
+
+#: includes/class-camille-ps-sales-report.php:190
+msgid "Latest orders"
+msgstr "Neueste Bestellungen"
+
+#: includes/class-camille-ps-sales-report.php:192 includes/class-camille-ps-activity.php:271
+msgid "Date"
+msgstr "Datum"
+
+#: includes/class-camille-ps-sales-report.php:193
+msgid "Order"
+msgstr "Bestellung"
+
+#: includes/class-camille-ps-sales-report.php:194
+msgid "Sale"
+msgstr "Verkauf"
+
+#: includes/class-camille-ps-sales-report.php:195
+msgid "Products of Camille"
+msgstr "Produkte von Camille"
+
+#: includes/class-camille-ps-sales-report.php:196
+msgid "Order total"
+msgstr "Bestellsumme"
+
+#: includes/class-camille-ps-sales-report.php:203
+msgid "Direct"
+msgstr "Direkt"
+
+#: includes/class-camille-ps-sales-report.php:203
+msgid "Assisted"
+msgstr "Unterstützt"
 
 #: includes/class-camille-ps-language.php:123 includes/class-camille-ps-activity.php:431 includes/class-camille-ps-legal.php:187 includes/class-camille-ps-admin.php:269
 msgid "You are not allowed to change these settings."
@@ -317,10 +409,6 @@ msgstr "Die Chats deiner Kunden mit deinem Personal Shopper, die neuesten zuerst
 #: includes/class-camille-ps-activity.php:267
 msgid "No conversations yet. When your customers chat with your personal shopper, the chats appear here."
 msgstr "Noch keine Unterhaltungen. Sobald deine Kunden mit deinem Personal Shopper chatten, erscheinen die Chats hier."
-
-#: includes/class-camille-ps-activity.php:271
-msgid "Date"
-msgstr "Datum"
 
 #: includes/class-camille-ps-activity.php:272 includes/class-camille-ps-activity.php:333 includes/class-camille-ps-activity.php:358
 msgid "Customer"
@@ -410,14 +498,22 @@ msgstr "Noch keine virtuellen Anproben."
 msgid "WooCommerce background tasks (Action Scheduler) are not available. Update WooCommerce and try again."
 msgstr "Die Hintergrundaufgaben von WooCommerce (Action Scheduler) sind nicht verfügbar. Aktualisiere WooCommerce und versuche es erneut."
 
+#: includes/class-camille-ps-sales-ref.php:59
+msgid "7 days"
+msgstr "7 Tage"
+
+#: includes/class-camille-ps-sales-ref.php:60
+msgid "Remembers the products you opened from the Camille chat, so the shop knows which sales came from it. It stays on this shop."
+msgstr "Merkt sich die Produkte, die du aus dem Chat von Camille geöffnet hast, damit der Shop weiß, welche Verkäufe daher kommen. Es bleibt in diesem Shop."
+
 #. translators: %s: name of the personal shopper (Camille unless the shop renamed her).
-#: includes/class-camille-ps-frontend.php:225
+#: includes/class-camille-ps-frontend.php:228
 #, php-format
 msgid "Try with %s"
 msgstr "Mit %s anprobieren"
 
 #. translators: %s: name of the personal shopper (Camille unless the shop renamed her).
-#: includes/class-camille-ps-frontend.php:225
+#: includes/class-camille-ps-frontend.php:228
 #, php-format
 msgid "Ask %s"
 msgstr "%s fragen"
@@ -476,12 +572,12 @@ msgstr "Pinci konnte deine Zustimmung zu den Bedingungen nicht speichern. Versuc
 msgid "Thank you, you accepted the Camille terms."
 msgstr "Danke, du hast die Bedingungen von Camille akzeptiert."
 
-#: includes/class-camille-ps-admin.php:58 includes/class-camille-ps-admin.php:750
+#: includes/class-camille-ps-admin.php:58 includes/class-camille-ps-admin.php:761
 msgid "Settings"
 msgstr "Einstellungen"
 
 #. translators: 1: products Camille will know, 2: products that can be sent.
-#: includes/class-camille-ps-admin.php:115 includes/class-camille-ps-admin.php:1146
+#: includes/class-camille-ps-admin.php:115 includes/class-camille-ps-admin.php:1200
 #, php-format
 msgid "Camille will know %1$s of %2$s products."
 msgstr "Camille wird %1$s von %2$s Produkten kennen."
@@ -585,7 +681,7 @@ msgstr "Pinci ist ausgelastet. Der Import wird in einigen Minuten automatisch fo
 msgid "You can leave this page: the sync continues in the background."
 msgstr "Du kannst diese Seite verlassen. Die Synchronisierung läuft im Hintergrund weiter."
 
-#: includes/class-camille-ps-admin.php:152 includes/class-camille-ps-admin.php:1001
+#: includes/class-camille-ps-admin.php:152 includes/class-camille-ps-admin.php:1055
 msgid "Sync the catalog"
 msgstr "Katalog synchronisieren"
 
@@ -760,589 +856,593 @@ msgstr "Der Shop wurde hier getrennt, aber Camille konnte nicht benachrichtigt w
 msgid "The shop is disconnected. Camille no longer appears on it."
 msgstr "Der Shop ist getrennt. Camille erscheint dort nicht mehr."
 
-#: includes/class-camille-ps-admin.php:751
+#: includes/class-camille-ps-admin.php:762
 msgid "Status and catalog"
 msgstr "Status und Katalog"
 
-#: includes/class-camille-ps-admin.php:752
+#: includes/class-camille-ps-admin.php:763
 msgid "Personalisation"
 msgstr "Personalisierung"
 
-#: includes/class-camille-ps-admin.php:753
+#: includes/class-camille-ps-admin.php:764
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: includes/class-camille-ps-admin.php:754
+#: includes/class-camille-ps-admin.php:765
 msgid "Usage limits"
 msgstr "Nutzungslimits"
 
-#: includes/class-camille-ps-admin.php:755
+#: includes/class-camille-ps-admin.php:766
 msgid "Billing"
 msgstr "Rechnungsstellung"
 
-#: includes/class-camille-ps-admin.php:757
+#: includes/class-camille-ps-admin.php:768
 msgid "Your customers"
 msgstr "Deine Kunden"
 
-#: includes/class-camille-ps-admin.php:758
+#: includes/class-camille-ps-admin.php:769
 msgid "Conversations"
 msgstr "Unterhaltungen"
 
-#: includes/class-camille-ps-admin.php:804
+#: includes/class-camille-ps-admin.php:771
+msgid "Sales"
+msgstr "Verkäufe"
+
+#: includes/class-camille-ps-admin.php:858
 msgid "AI fashion shopping assistant"
 msgstr "KI-Shopping-Assistentin für Mode"
 
-#: includes/class-camille-ps-admin.php:807
+#: includes/class-camille-ps-admin.php:861
 msgid "Paused"
 msgstr "Pausiert"
 
-#: includes/class-camille-ps-admin.php:809 includes/class-camille-ps-admin.php:927
+#: includes/class-camille-ps-admin.php:863 includes/class-camille-ps-admin.php:981
 msgid "On"
 msgstr "Ein"
 
-#: includes/class-camille-ps-admin.php:811 includes/class-camille-ps-admin.php:927 includes/class-camille-ps-admin.php:1213
+#: includes/class-camille-ps-admin.php:865 includes/class-camille-ps-admin.php:981 includes/class-camille-ps-admin.php:1267
 msgid "Off"
 msgstr "Aus"
 
-#: includes/class-camille-ps-admin.php:816 includes/class-camille-ps-admin.php:929
+#: includes/class-camille-ps-admin.php:870 includes/class-camille-ps-admin.php:983
 msgid "Credits left"
 msgstr "Verbleibende Credits"
 
-#: includes/class-camille-ps-admin.php:819 includes/class-camille-ps-admin.php:931
+#: includes/class-camille-ps-admin.php:873 includes/class-camille-ps-admin.php:985
 msgid "Buy credits"
 msgstr "Credits kaufen"
 
-#: includes/class-camille-ps-admin.php:833
+#: includes/class-camille-ps-admin.php:887
 msgid "Camille sections"
 msgstr "Bereiche von Camille"
 
-#: includes/class-camille-ps-admin.php:865
+#: includes/class-camille-ps-admin.php:919
 msgid "Connect your shop"
 msgstr "Shop verbinden"
 
-#: includes/class-camille-ps-admin.php:867
+#: includes/class-camille-ps-admin.php:921
 msgid "Camille works with a Pinci account. Enter the email of your account: we will send you a code to confirm it is yours."
 msgstr "Camille funktioniert mit einem Pinci-Konto. Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Code zur Bestätigung."
 
-#: includes/class-camille-ps-admin.php:871
+#: includes/class-camille-ps-admin.php:925
 msgid "Pinci account email"
 msgstr "E-Mail-Adresse des Pinci-Kontos"
 
-#: includes/class-camille-ps-admin.php:873
+#: includes/class-camille-ps-admin.php:927
 msgid "Send the code"
 msgstr "Code senden"
 
 #. translators: %s: sign-up link.
-#: includes/class-camille-ps-admin.php:879
+#: includes/class-camille-ps-admin.php:933
 #, php-format
 msgid "No account yet? %s, it is free and includes 300 credits to try Camille."
 msgstr "Noch kein Konto? %s. Es ist kostenlos und enthält 300 Credits zum Ausprobieren von Camille."
 
 #. translators: %s: sign-up link.
-#: includes/class-camille-ps-admin.php:880
+#: includes/class-camille-ps-admin.php:934
 msgid "Create one on pinci.ai"
 msgstr "Erstelle eines auf pinci.ai"
 
 #. translators: %s: email address.
-#: includes/class-camille-ps-admin.php:892
+#: includes/class-camille-ps-admin.php:946
 #, php-format
 msgid "Enter the 6-digit code sent to %s."
 msgstr "Gib den 6-stelligen Code ein, der an %s gesendet wurde."
 
-#: includes/class-camille-ps-admin.php:896
+#: includes/class-camille-ps-admin.php:950
 msgid "Code"
 msgstr "Code"
 
-#: includes/class-camille-ps-admin.php:899
+#: includes/class-camille-ps-admin.php:953
 msgid "Connect the shop"
 msgstr "Shop verbinden"
 
-#: includes/class-camille-ps-admin.php:905
+#: includes/class-camille-ps-admin.php:959
 msgid "Use another email or send a new code"
 msgstr "Andere E-Mail-Adresse verwenden oder neuen Code senden"
 
-#: includes/class-camille-ps-admin.php:921
+#: includes/class-camille-ps-admin.php:975
 msgid "Status"
 msgstr "Status"
 
-#: includes/class-camille-ps-admin.php:923
+#: includes/class-camille-ps-admin.php:977
 msgid "Camille is temporarily paused by Pinci. Your shop keeps working normally."
 msgstr "Camille wurde von Pinci vorübergehend pausiert. Dein Shop funktioniert weiterhin normal."
 
-#: includes/class-camille-ps-admin.php:926
+#: includes/class-camille-ps-admin.php:980
 msgid "Pinci account"
 msgstr "Pinci-Konto"
 
-#: includes/class-camille-ps-admin.php:935
+#: includes/class-camille-ps-admin.php:989
 msgid "Before buying credits, enter your billing details so we can send you the invoice."
 msgstr "Gib vor dem Kauf von Credits deine Rechnungsdaten ein, damit wir dir die Rechnung senden können."
 
-#: includes/class-camille-ps-admin.php:935 includes/class-camille-ps-admin.php:1345
+#: includes/class-camille-ps-admin.php:989 includes/class-camille-ps-admin.php:1399
 msgid "Billing details"
 msgstr "Rechnungsdaten"
 
-#: includes/class-camille-ps-admin.php:938
+#: includes/class-camille-ps-admin.php:992
 msgid "Last catalog sync"
 msgstr "Letzte Katalog-Synchronisierung"
 
-#: includes/class-camille-ps-admin.php:938
+#: includes/class-camille-ps-admin.php:992
 msgid "Never"
 msgstr "Nie"
 
-#: includes/class-camille-ps-admin.php:951 includes/class-camille-ps-admin.php:952
+#: includes/class-camille-ps-admin.php:1005 includes/class-camille-ps-admin.php:1006
 msgid "Your catalog is over the 5,000 product limit."
 msgstr "Dein Katalog überschreitet die Grenze von 5.000 Produkten."
 
-#: includes/class-camille-ps-admin.php:953
+#: includes/class-camille-ps-admin.php:1007
 msgid "No product could be sent: check that your products have a price and a photo."
 msgstr "Es konnte kein Produkt gesendet werden. Prüfe, ob deine Produkte einen Preis und ein Foto haben."
 
-#: includes/class-camille-ps-admin.php:954
+#: includes/class-camille-ps-admin.php:1008
 msgid "Pinci was not reachable for a long time. Start the sync again."
 msgstr "Pinci war längere Zeit nicht erreichbar. Starte die Synchronisierung erneut."
 
-#: includes/class-camille-ps-admin.php:955
+#: includes/class-camille-ps-admin.php:1009
 msgid "Camille was not reachable for a long time. Start the sync again."
 msgstr "Camille war längere Zeit nicht erreichbar. Starte die Synchronisierung erneut."
 
-#: includes/class-camille-ps-admin.php:956
+#: includes/class-camille-ps-admin.php:1010
 msgid "Camille does not find this shop any more. Disconnect and connect it again."
 msgstr "Camille findet diesen Shop nicht mehr. Trenne ihn und verbinde ihn erneut."
 
-#: includes/class-camille-ps-admin.php:957
+#: includes/class-camille-ps-admin.php:1011
 msgid "The sync stopped halfway. Start it again."
 msgstr "Die Synchronisierung wurde unterbrochen. Starte sie erneut."
 
-#: includes/class-camille-ps-admin.php:958
+#: includes/class-camille-ps-admin.php:1012
 msgid "A newer sync replaced this one."
 msgstr "Eine neuere Synchronisierung hat diese ersetzt."
 
-#: includes/class-camille-ps-admin.php:960
+#: includes/class-camille-ps-admin.php:1014
 msgid "The sync stopped because of an error. Start it again; if it happens again write to support@pinci.ai."
 msgstr "Die Synchronisierung wurde wegen eines Fehlers beendet. Starte sie erneut. Falls es wieder passiert, schreib an support@pinci.ai."
 
-#: includes/class-camille-ps-admin.php:971
+#: includes/class-camille-ps-admin.php:1025
 msgid "no name"
 msgstr "kein Name"
 
-#: includes/class-camille-ps-admin.php:972
+#: includes/class-camille-ps-admin.php:1026
 msgid "no price"
 msgstr "kein Preis"
 
-#: includes/class-camille-ps-admin.php:973
+#: includes/class-camille-ps-admin.php:1027
 msgid "no photo"
 msgstr "kein Foto"
 
-#: includes/class-camille-ps-admin.php:974
+#: includes/class-camille-ps-admin.php:1028
 msgid "product address not valid"
 msgstr "Produktadresse ungültig"
 
-#: includes/class-camille-ps-admin.php:975
+#: includes/class-camille-ps-admin.php:1029
 msgid "currency not valid"
 msgstr "Währung ungültig"
 
-#: includes/class-camille-ps-admin.php:977
+#: includes/class-camille-ps-admin.php:1031
 msgid "data not valid"
 msgstr "Daten ungültig"
 
-#: includes/class-camille-ps-admin.php:985
+#: includes/class-camille-ps-admin.php:1039
 msgid "Catalog"
 msgstr "Katalog"
 
-#: includes/class-camille-ps-admin.php:986
+#: includes/class-camille-ps-admin.php:1040
 msgid "Camille only suggests products she knows. After the first sync she follows your shop by herself: a product you add, change, sell out or hide reaches her within a few minutes, and every night she checks the whole catalog."
 msgstr "Camille schlägt nur Produkte vor, die sie kennt. Nach der ersten Synchronisierung folgt sie deinem Shop von selbst. Ein Produkt, das du hinzufügst, änderst, ausverkaufst oder verbirgst, erreicht sie in wenigen Minuten, und jede Nacht prüft sie den ganzen Katalog."
 
-#: includes/class-camille-ps-admin.php:997
+#: includes/class-camille-ps-admin.php:1051
 msgid "Reload the page to see how the sync is going."
 msgstr "Lade die Seite neu, um den Stand der Synchronisierung zu sehen."
 
-#: includes/class-camille-ps-admin.php:1001
+#: includes/class-camille-ps-admin.php:1055
 msgid "Restart the sync"
 msgstr "Synchronisierung neu starten"
 
-#: includes/class-camille-ps-admin.php:1012
+#: includes/class-camille-ps-admin.php:1066
 msgid "Customise Camille"
 msgstr "Camille anpassen"
 
-#: includes/class-camille-ps-admin.php:1013
+#: includes/class-camille-ps-admin.php:1067
 msgid "Give your personal shopper the name and the face that suit your shop. Customers see them in the chat and on the chat button."
 msgstr "Gib deinem Personal Shopper den Namen und das Gesicht, die zu deinem Shop passen. Deine Kunden sehen sie im Chat und auf der Chat-Schaltfläche."
 
-#: includes/class-camille-ps-admin.php:1016
+#: includes/class-camille-ps-admin.php:1070
 msgid "The personal shopper settings cannot be read right now. Please try again in a few minutes."
 msgstr "Die Einstellungen des Personal Shoppers können gerade nicht gelesen werden. Versuche es in einigen Minuten erneut."
 
-#: includes/class-camille-ps-admin.php:1036
+#: includes/class-camille-ps-admin.php:1090
 msgid "Name"
 msgstr "Name"
 
-#: includes/class-camille-ps-admin.php:1037
+#: includes/class-camille-ps-admin.php:1091
 msgid "Gender"
 msgstr "Geschlecht"
 
-#: includes/class-camille-ps-admin.php:1038
+#: includes/class-camille-ps-admin.php:1092
 msgid "Woman"
 msgstr "Frau"
 
-#: includes/class-camille-ps-admin.php:1039
+#: includes/class-camille-ps-admin.php:1093
 msgid "Man"
 msgstr "Mann"
 
-#: includes/class-camille-ps-admin.php:1041
+#: includes/class-camille-ps-admin.php:1095
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-camille-ps-admin.php:1050
+#: includes/class-camille-ps-admin.php:1104
 msgid "Your photo"
 msgstr "Dein Foto"
 
-#: includes/class-camille-ps-admin.php:1055
+#: includes/class-camille-ps-admin.php:1109
 msgid "Or upload your own photo"
 msgstr "Oder lade dein eigenes Foto hoch"
 
-#: includes/class-camille-ps-admin.php:1056
+#: includes/class-camille-ps-admin.php:1110
 msgid "JPEG, PNG or WebP, up to 10 MB. It is cut to a square from the centre: choose a portrait with the face in the middle. Use only photos you have the rights to."
 msgstr "JPEG, PNG oder WebP, bis 10 MB. Das Foto wird mittig quadratisch zugeschnitten. Wähle daher ein Porträt mit dem Gesicht in der Mitte. Verwende nur Fotos, an denen du die Rechte besitzt."
 
-#: includes/class-camille-ps-admin.php:1058
+#: includes/class-camille-ps-admin.php:1112
 msgid "Save the personal shopper"
 msgstr "Personal Shopper speichern"
 
-#: includes/class-camille-ps-admin.php:1100
+#: includes/class-camille-ps-admin.php:1154
 msgid "Which products Camille suggests"
 msgstr "Welche Produkte Camille vorschlägt"
 
-#: includes/class-camille-ps-admin.php:1101
+#: includes/class-camille-ps-admin.php:1155
 msgid "Choose what Camille may suggest to your customers. Products left out are removed from Camille at the next sync, which runs by itself every night."
 msgstr "Wähle, was Camille deiner Kundschaft vorschlagen darf. Ausgeschlossene Produkte werden bei der nächsten Synchronisierung aus Camille entfernt, die jede Nacht von selbst läuft."
 
-#: includes/class-camille-ps-admin.php:1105
+#: includes/class-camille-ps-admin.php:1159
 msgid "Categories"
 msgstr "Kategorien"
 
-#: includes/class-camille-ps-admin.php:1107
+#: includes/class-camille-ps-admin.php:1161
 msgid "Your shop has no product categories."
 msgstr "Dein Shop hat keine Produktkategorien."
 
-#: includes/class-camille-ps-admin.php:1114
+#: includes/class-camille-ps-admin.php:1168
 msgid "Usually not suited to Camille"
 msgstr "Meist nicht für Camille geeignet"
 
-#: includes/class-camille-ps-admin.php:1119
+#: includes/class-camille-ps-admin.php:1173
 msgid "Leaving out a category also leaves out its subcategories. A product in more than one category stays while at least one of them is selected. Camille works best with clothing, shoes and accessories: perfumes, home items, gift cards and similar products rarely help her build outfits."
 msgstr "Wenn du eine Kategorie ausschließt, werden auch ihre Unterkategorien ausgeschlossen. Ein Produkt in mehreren Kategorien bleibt, solange mindestens eine davon ausgewählt ist. Camille arbeitet am besten mit Kleidung, Schuhen und Accessoires. Parfums, Wohnartikel, Geschenkkarten und ähnliche Produkte helfen ihr selten, Outfits zusammenzustellen."
 
-#: includes/class-camille-ps-admin.php:1121
+#: includes/class-camille-ps-admin.php:1175
 msgid "Price range"
 msgstr "Preisspanne"
 
-#: includes/class-camille-ps-admin.php:1123
+#: includes/class-camille-ps-admin.php:1177
 msgid "From"
 msgstr "Von"
 
-#: includes/class-camille-ps-admin.php:1124
+#: includes/class-camille-ps-admin.php:1178
 msgid "to"
 msgstr "bis"
 
-#: includes/class-camille-ps-admin.php:1125
+#: includes/class-camille-ps-admin.php:1179
 msgid "Leave a field empty for no limit. A product with several prices (variations) stays when at least one price is in the range."
 msgstr "Lass ein Feld leer, wenn es keine Grenze geben soll. Ein Produkt mit mehreren Preisen (Varianten) bleibt, wenn mindestens ein Preis in der Spanne liegt."
 
 #. translators: 1: lowest price, 2: highest price.
-#: includes/class-camille-ps-admin.php:1128
+#: includes/class-camille-ps-admin.php:1182
 #, php-format
 msgid "Prices in your shop go from %1$s to %2$s."
 msgstr "Die Preise in deinem Shop reichen von %1$s bis %2$s."
 
-#: includes/class-camille-ps-admin.php:1131
+#: includes/class-camille-ps-admin.php:1185
 msgid "Single products"
 msgstr "Einzelne Produkte"
 
 #. translators: %s: link to the products list.
-#: includes/class-camille-ps-admin.php:1135
+#: includes/class-camille-ps-admin.php:1189
 #, php-format
 msgid "To leave out single products, tick \"Do not show this product to Camille\" on the product page (General tab), or select them in %s and use the bulk action \"Hide from Camille\"."
 msgstr "Um einzelne Produkte auszuschließen, aktiviere auf der Produktseite (Reiter Allgemein) „Dieses Produkt Camille nicht zeigen“ oder wähle sie unter %s aus und nutze die Mehrfachaktion „Vor Camille verbergen“."
 
 #. translators: %s: link to the products list.
-#: includes/class-camille-ps-admin.php:1136
+#: includes/class-camille-ps-admin.php:1190
 msgid "Products"
 msgstr "Produkte"
 
 #. translators: %s: number of products.
-#: includes/class-camille-ps-admin.php:1142
+#: includes/class-camille-ps-admin.php:1196
 #, php-format
 msgid "%s product left out by hand."
 msgid_plural "%s products left out by hand."
 msgstr[0] "%s Produkt manuell ausgeschlossen."
 msgstr[1] "%s Produkte manuell ausgeschlossen."
 
-#: includes/class-camille-ps-admin.php:1149
+#: includes/class-camille-ps-admin.php:1203
 msgid "Save the selection"
 msgstr "Auswahl speichern"
 
-#: includes/class-camille-ps-admin.php:1151
+#: includes/class-camille-ps-admin.php:1205
 msgid "Save and sync the catalog"
 msgstr "Speichern und Katalog synchronisieren"
 
-#: includes/class-camille-ps-admin.php:1167
+#: includes/class-camille-ps-admin.php:1221
 msgid "Usage limits for your customers"
 msgstr "Nutzungslimits für deine Kundschaft"
 
-#: includes/class-camille-ps-admin.php:1168
+#: includes/class-camille-ps-admin.php:1222
 msgid "Every virtual try-on uses credits. These limits keep a single visitor from using up your credits. Camille applies them herself and, when a limit is reached, explains it kindly in the chat."
 msgstr "Jede virtuelle Anprobe verbraucht Credits. Diese Limits verhindern, dass ein einzelner Besucher deine Credits aufbraucht. Camille wendet sie selbst an und erklärt es im Chat freundlich, wenn ein Limit erreicht ist."
 
-#: includes/class-camille-ps-admin.php:1170
+#: includes/class-camille-ps-admin.php:1224
 msgid "Camille is visible only to shop administrators now, and they have no limits. These limits apply once you show her to your customers."
 msgstr "Camille ist derzeit nur für Shop-Administratoren sichtbar, und für sie gelten keine Limits. Diese Limits gelten, sobald du Camille deiner Kundschaft zeigst."
 
-#: includes/class-camille-ps-admin.php:1173
+#: includes/class-camille-ps-admin.php:1227
 msgid "Camille cannot recognise logged-in customers yet, so for now she treats everyone as a visitor without an account. Reload this page in a minute; if this message stays, write to support@pinci.ai."
 msgstr "Camille kann angemeldete Kunden noch nicht erkennen und behandelt deshalb vorerst alle als Besucher ohne Konto. Lade diese Seite in einer Minute neu. Bleibt diese Meldung, schreib an support@pinci.ai."
 
-#: includes/class-camille-ps-admin.php:1176
+#: includes/class-camille-ps-admin.php:1230
 msgid "The limits cannot be read right now. Please try again in a few minutes."
 msgstr "Die Limits können gerade nicht gelesen werden. Versuche es in einigen Minuten erneut."
 
-#: includes/class-camille-ps-admin.php:1184
+#: includes/class-camille-ps-admin.php:1238
 msgid "Visitors without an account"
 msgstr "Besucher ohne Konto"
 
-#: includes/class-camille-ps-admin.php:1185
+#: includes/class-camille-ps-admin.php:1239
 msgid "Chats per day"
 msgstr "Chats pro Tag"
 
 #. translators: %d: highest value allowed.
-#: includes/class-camille-ps-admin.php:1188
+#: includes/class-camille-ps-admin.php:1242
 #, php-format
 msgid "New chats a visitor without an account may start each day, counted from the first message they write (at most %d). With 0 Camille asks them to sign in or register before chatting."
 msgstr "Neue Chats, die ein Besucher ohne Konto pro Tag beginnen darf, gezählt ab der ersten Nachricht, die er schreibt (höchstens %d). Bei 0 bittet Camille ihn, sich vor dem Chat anzumelden oder zu registrieren."
 
-#: includes/class-camille-ps-admin.php:1189
+#: includes/class-camille-ps-admin.php:1243
 msgid "Allow virtual try-ons to visitors without an account"
 msgstr "Virtuelle Anproben für Besucher ohne Konto erlauben"
 
-#: includes/class-camille-ps-admin.php:1190
+#: includes/class-camille-ps-admin.php:1244
 msgid "When this is off, Camille advises them in the chat and invites them to sign in or register to try the clothes on. A good way to get more customers to create an account."
 msgstr "Ist dies ausgeschaltet, berät Camille sie im Chat und lädt sie ein, sich anzumelden oder zu registrieren, um die Kleidung anzuprobieren. Eine gute Möglichkeit, mehr Kunden zur Kontoerstellung zu bewegen."
 
-#: includes/class-camille-ps-admin.php:1192
+#: includes/class-camille-ps-admin.php:1246
 msgid "With your current choice in \"Who sees Camille\", visitors without an account do not see her: these two settings apply only if you show her to all visitors."
 msgstr "Mit deiner aktuellen Auswahl unter „Wer Camille sieht“ sehen Besucher ohne Konto sie nicht. Diese beiden Einstellungen gelten nur, wenn du Camille allen Besuchern zeigst."
 
-#: includes/class-camille-ps-admin.php:1194
+#: includes/class-camille-ps-admin.php:1248
 msgid "Customers logged in to their account"
 msgstr "In ihrem Konto angemeldete Kunden"
 
-#: includes/class-camille-ps-admin.php:1195
+#: includes/class-camille-ps-admin.php:1249
 msgid "Try-ons per day"
 msgstr "Anproben pro Tag"
 
 #. translators: %d: highest value allowed.
-#: includes/class-camille-ps-admin.php:1198
+#: includes/class-camille-ps-admin.php:1252
 #, php-format
 msgid "Virtual try-ons each customer may make in 24 hours, on any device (at most %d). Try-ons that fail are not counted. With 0 customers can chat but not try clothes on."
 msgstr "Virtuelle Anproben, die jeder Kunde innerhalb von 24 Stunden auf jedem Gerät machen darf (höchstens %d). Fehlgeschlagene Anproben werden nicht gezählt. Bei 0 können Kunden chatten, aber nichts anprobieren."
 
-#: includes/class-camille-ps-admin.php:1200
+#: includes/class-camille-ps-admin.php:1254
 msgid "Shop administrators and shop managers have no limits, so you can test Camille freely while logged in."
 msgstr "Für Administratoren und Shop-Manager gelten keine Limits, sodass du Camille angemeldet frei testen kannst."
 
-#: includes/class-camille-ps-admin.php:1201
+#: includes/class-camille-ps-admin.php:1255
 msgid "Save the limits"
 msgstr "Limits speichern"
 
-#: includes/class-camille-ps-admin.php:1213
+#: includes/class-camille-ps-admin.php:1267
 msgid "Camille does not appear and does not use credits."
 msgstr "Camille erscheint nicht und verbraucht keine Credits."
 
-#: includes/class-camille-ps-admin.php:1214
+#: includes/class-camille-ps-admin.php:1268
 msgid "Only shop administrators"
 msgstr "Nur Shop-Administratoren"
 
-#: includes/class-camille-ps-admin.php:1214
+#: includes/class-camille-ps-admin.php:1268
 msgid "To try Camille while logged in to WordPress, before your customers see her."
 msgstr "Zum Testen von Camille, während du bei WordPress angemeldet bist, bevor deine Kunden sie sehen."
 
-#: includes/class-camille-ps-admin.php:1215
+#: includes/class-camille-ps-admin.php:1269
 msgid "Administrators and chosen customers"
 msgstr "Administratoren und ausgewählte Kunden"
 
-#: includes/class-camille-ps-admin.php:1215
+#: includes/class-camille-ps-admin.php:1269
 msgid "Only the customers you choose, once logged in: tick \"This customer can see Camille\" on their profile, or select them in Users and use the bulk action \"Show Camille\"."
 msgstr "Nur die Kunden, die du auswählst, sobald sie angemeldet sind. Aktiviere in ihrem Profil „Dieser Kunde kann Camille sehen“ oder wähle sie unter Benutzer aus und nutze die Mehrfachaktion „Camille zeigen“."
 
-#: includes/class-camille-ps-admin.php:1216
+#: includes/class-camille-ps-admin.php:1270
 msgid "Only logged-in customers"
 msgstr "Nur angemeldete Kunden"
 
-#: includes/class-camille-ps-admin.php:1216
+#: includes/class-camille-ps-admin.php:1270
 msgid "Customers with an account on your shop, once logged in."
 msgstr "Kunden mit einem Konto in deinem Shop, sobald sie angemeldet sind."
 
-#: includes/class-camille-ps-admin.php:1217
+#: includes/class-camille-ps-admin.php:1271
 msgid "All visitors"
 msgstr "Alle Besucher"
 
-#: includes/class-camille-ps-admin.php:1217
+#: includes/class-camille-ps-admin.php:1271
 msgid "Everyone who visits your shop."
 msgstr "Alle, die deinen Shop besuchen."
 
-#: includes/class-camille-ps-admin.php:1220
+#: includes/class-camille-ps-admin.php:1274
 msgid "Who sees Camille"
 msgstr "Wer Camille sieht"
 
 #. translators: %s: number of customers.
-#: includes/class-camille-ps-admin.php:1230
+#: includes/class-camille-ps-admin.php:1284
 #, php-format
 msgid "%s customer chosen"
 msgid_plural "%s customers chosen"
 msgstr[0] "%s Kunde ausgewählt"
 msgstr[1] "%s Kunden ausgewählt"
 
-#: includes/class-camille-ps-admin.php:1235 includes/class-camille-ps-admin.php:1269
+#: includes/class-camille-ps-admin.php:1289 includes/class-camille-ps-admin.php:1323
 msgid "Save"
 msgstr "Speichern"
 
-#: includes/class-camille-ps-admin.php:1247
+#: includes/class-camille-ps-admin.php:1301
 msgid "Appearance"
 msgstr "Darstellung"
 
-#: includes/class-camille-ps-admin.php:1252
+#: includes/class-camille-ps-admin.php:1306
 msgid "Chat button"
 msgstr "Chat-Schaltfläche"
 
-#: includes/class-camille-ps-admin.php:1253
+#: includes/class-camille-ps-admin.php:1307
 msgid "Bottom right"
 msgstr "Unten rechts"
 
-#: includes/class-camille-ps-admin.php:1254
+#: includes/class-camille-ps-admin.php:1308
 msgid "Bottom left"
 msgstr "Unten links"
 
-#: includes/class-camille-ps-admin.php:1255
+#: includes/class-camille-ps-admin.php:1309
 msgid "Height of the chat button"
 msgstr "Höhe der Chat-Schaltfläche"
 
-#: includes/class-camille-ps-admin.php:1256
+#: includes/class-camille-ps-admin.php:1310
 msgid "At the bottom of the screen"
 msgstr "Am unteren Bildschirmrand"
 
-#: includes/class-camille-ps-admin.php:1257
+#: includes/class-camille-ps-admin.php:1311
 msgid "Below the site header"
 msgstr "Unter dem Seitenkopf"
 
-#: includes/class-camille-ps-admin.php:1259
+#: includes/class-camille-ps-admin.php:1313
 msgid "Colour"
 msgstr "Farbe"
 
-#: includes/class-camille-ps-admin.php:1260
+#: includes/class-camille-ps-admin.php:1314
 msgid "Product pages"
 msgstr "Produktseiten"
 
-#: includes/class-camille-ps-admin.php:1260
+#: includes/class-camille-ps-admin.php:1314
 msgid "Show the \"Try with Camille\" button below \"Add to cart\""
 msgstr "Schaltfläche „Mit Camille anprobieren“ unter „In den Warenkorb“ anzeigen"
 
-#: includes/class-camille-ps-admin.php:1263
+#: includes/class-camille-ps-admin.php:1317
 msgid "You can also place a Camille button anywhere with the <strong>Camille button</strong> block or the shortcode <code>[camille_button]</code>."
 msgstr "Du kannst eine Camille-Schaltfläche auch an beliebiger Stelle mit dem Block <strong>Camille-Schaltfläche</strong> oder dem Shortcode <code>[camille_button]</code> einfügen."
 
-#: includes/class-camille-ps-admin.php:1282
+#: includes/class-camille-ps-admin.php:1336
 msgid "Company name"
 msgstr "Firmenname"
 
-#: includes/class-camille-ps-admin.php:1283
+#: includes/class-camille-ps-admin.php:1337
 msgid "VAT number"
 msgstr "USt-IdNr."
 
-#: includes/class-camille-ps-admin.php:1284
+#: includes/class-camille-ps-admin.php:1338
 msgid "Tax code"
 msgstr "Steuernummer"
 
-#: includes/class-camille-ps-admin.php:1284
+#: includes/class-camille-ps-admin.php:1338
 msgid "Italy only, if different from the VAT number."
 msgstr "Nur für Italien, falls abweichend von der USt-IdNr."
 
-#: includes/class-camille-ps-admin.php:1285
+#: includes/class-camille-ps-admin.php:1339
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-camille-ps-admin.php:1286
+#: includes/class-camille-ps-admin.php:1340
 msgid "Postcode"
 msgstr "Postleitzahl"
 
-#: includes/class-camille-ps-admin.php:1287
+#: includes/class-camille-ps-admin.php:1341
 msgid "City"
 msgstr "Ort"
 
-#: includes/class-camille-ps-admin.php:1288
+#: includes/class-camille-ps-admin.php:1342
 msgid "Province"
 msgstr "Provinz"
 
-#: includes/class-camille-ps-admin.php:1288
+#: includes/class-camille-ps-admin.php:1342
 msgid "For Italy, the two letters (for example BS)."
 msgstr "Für Italien die zwei Buchstaben (zum Beispiel BS)."
 
-#: includes/class-camille-ps-admin.php:1289
+#: includes/class-camille-ps-admin.php:1343
 msgid "Country"
 msgstr "Land"
 
-#: includes/class-camille-ps-admin.php:1290
+#: includes/class-camille-ps-admin.php:1344
 msgid "SDI recipient code"
 msgstr "SDI-Empfängercode"
 
-#: includes/class-camille-ps-admin.php:1290
+#: includes/class-camille-ps-admin.php:1344
 msgid "Italy only: 7 characters. If you do not have one, enter your PEC below."
 msgstr "Nur für Italien: 7 Zeichen. Wenn du keinen hast, gib unten deine PEC ein."
 
-#: includes/class-camille-ps-admin.php:1291
+#: includes/class-camille-ps-admin.php:1345
 msgid "PEC"
 msgstr "PEC"
 
-#: includes/class-camille-ps-admin.php:1291
+#: includes/class-camille-ps-admin.php:1345
 msgid "Italy only: certified email address for electronic invoices."
 msgstr "Nur für Italien: zertifizierte E-Mail-Adresse für elektronische Rechnungen."
 
-#: includes/class-camille-ps-admin.php:1292
+#: includes/class-camille-ps-admin.php:1346
 msgid "Email for invoices"
 msgstr "E-Mail für Rechnungen"
 
-#: includes/class-camille-ps-admin.php:1305
+#: includes/class-camille-ps-admin.php:1359
 msgid "Enter the SDI code or the PEC."
 msgstr "Gib den SDI-Code oder die PEC ein."
 
-#: includes/class-camille-ps-admin.php:1307
+#: includes/class-camille-ps-admin.php:1361
 msgid "Required."
 msgstr "Pflichtfeld."
 
-#: includes/class-camille-ps-admin.php:1307
+#: includes/class-camille-ps-admin.php:1361
 msgid "Not valid, please check it."
 msgstr "Ungültig, bitte prüfe die Angabe."
 
-#: includes/class-camille-ps-admin.php:1346
+#: includes/class-camille-ps-admin.php:1400
 msgid "Credits are invoiced by Instamark S.r.l., the company behind Camille. We use these details only for the invoices of your purchases."
 msgstr "Die Credits werden von der Instamark S.r.l. in Rechnung gestellt, dem Unternehmen hinter Camille. Wir verwenden diese Daten nur für die Rechnungen deiner Käufe."
 
-#: includes/class-camille-ps-admin.php:1375
+#: includes/class-camille-ps-admin.php:1429
 msgid "Save billing details"
 msgstr "Rechnungsdaten speichern"
 
-#: includes/class-camille-ps-admin.php:1386
+#: includes/class-camille-ps-admin.php:1440
 msgid "Disconnect"
 msgstr "Trennen"
 
-#: includes/class-camille-ps-admin.php:1387
+#: includes/class-camille-ps-admin.php:1441
 msgid "Camille disappears from your shop. Your Pinci account, credits and catalog stay: connect again with the same email to pick up where you left off."
 msgstr "Camille verschwindet aus deinem Shop. Dein Pinci-Konto, deine Credits und dein Katalog bleiben erhalten. Verbinde dich mit derselben E-Mail-Adresse erneut, um dort weiterzumachen, wo du aufgehört hast."
 
-#: includes/class-camille-ps-admin.php:1392
+#: includes/class-camille-ps-admin.php:1446
 msgid "Disconnect the shop"
 msgstr "Shop trennen"
 
-#: includes/class-camille-ps-admin.php:1396
+#: includes/class-camille-ps-admin.php:1450
 msgid "Disconnect the shop from Camille?"
 msgstr "Den Shop von Camille trennen?"
 
