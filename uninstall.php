@@ -8,6 +8,23 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+/*
+ * The data and the connection are shared by every copy of the plugin on the site. When another
+ * copy is still installed (for example a zip uploaded under another folder name), deleting this
+ * one must not disconnect the shop or erase the settings of the other.
+ */
+if ( class_exists( 'Camille_PS_Options', false ) ) {
+	return;
+}
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+foreach ( get_plugins() as $camille_ps_basename => $camille_ps_plugin ) {
+	if ( WP_UNINSTALL_PLUGIN !== $camille_ps_basename && 'pinci-fashion-shopping-assistant' === ( $camille_ps_plugin['TextDomain'] ?? '' ) ) {
+		return;
+	}
+}
+
 if ( ! defined( 'CAMILLE_PS_SERVICE_URL' ) ) {
 	define( 'CAMILLE_PS_SERVICE_URL', 'https://woo.pinci.ai' );
 }

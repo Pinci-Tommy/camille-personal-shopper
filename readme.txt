@@ -124,6 +124,7 @@ Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormora
 == Changelog ==
 
 = 0.8.0 =
+* Deleting a second copy of the plugin (for example a zip uploaded under another folder name) no longer disconnects the shop or erases the settings of the copy that stays.
 * Add-ons can add their own sections to WooCommerce > Camille (filter `camille_ps_admin_tabs`, action `camille_ps_admin_render_tab`).
 
 = 0.7.0 =
