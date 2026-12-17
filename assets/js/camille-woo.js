@@ -1083,8 +1083,36 @@
         onIframeActivityState(ev.data);
       } else if (ev.data && ev.data.type === 'PINCI_OPEN_LIGHTBOX') {
         openLightbox(ev.data.url, ev.data.caption);
+      } else if (ev.data && ev.data.type === 'PINCI_CHAT_EVENT') {
+        onChatEvent(ev.data);
       }
     });
+
+    /* ---- Chat actions (PINCI_CHAT_EVENT) → camille:event on the page, and to the shop for add-ons ---- */
+    var CHAT_EVENTS = ['chat_opened', 'look_created', 'tryon_completed', 'product_clicked'];
+    function onChatEvent(data) {
+      if (CHAT_EVENTS.indexOf(data.event) === -1) return;
+      var productIds = Array.isArray(data.productIds)
+        ? data.productIds.filter(function (id) { return typeof id === 'string' && id.length <= 64; }).slice(0, 12)
+        : [];
+      var productUrl = typeof data.productUrl === 'string' ? data.productUrl.slice(0, 2048) : '';
+      var detail = { event: data.event, productIds: productIds, productUrl: productUrl };
+      try {
+        document.dispatchEvent(new CustomEvent('camille:event', { detail: detail }));
+      } catch (e) { /* very old browsers: the page event is skipped, the report below still runs */ }
+      var events = cfg.events;
+      if (!events || !events.url || !events.nonce) return;
+      var form = new FormData();
+      form.append('action', events.action);
+      form.append('nonce', events.nonce);
+      form.append('event', detail.event);
+      form.append('productIds', productIds.join(','));
+      form.append('productUrl', productUrl);
+      /* sendBeacon survives the page change of a product click. */
+      if (!(navigator.sendBeacon && navigator.sendBeacon(events.url, form))) {
+        fetch(events.url, { method: 'POST', body: form, credentials: 'same-origin', keepalive: true }).catch(function () {});
+      }
+    }
 
     function mountProductButton() {
       if (document.getElementById('pinci-w-product-launch')) return;

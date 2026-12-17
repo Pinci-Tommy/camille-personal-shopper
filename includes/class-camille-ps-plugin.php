@@ -29,6 +29,7 @@ class Camille_PS_Plugin {
 		Camille_PS_Photo_Copies::init();
 		Camille_PS_Persona::init();
 		Camille_PS_Frontend::init();
+		Camille_PS_Events::init();
 		Camille_PS_Privacy::init();
 		if ( is_admin() ) {
 			Camille_PS_Admin::init();

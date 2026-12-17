@@ -123,6 +123,8 @@ class Camille_PS_Frontend {
 			),
 			'currentProduct'    => self::current_product(),
 			'shopper'           => self::shopper_proof(),
+			// Where the chat actions go, only for logged-in customers when an add-on listens.
+			'events'            => Camille_PS_Events::script_config(),
 		);
 		/**
 		 * Filters the settings given to the Camille chat button.
