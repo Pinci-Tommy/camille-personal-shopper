@@ -17,7 +17,7 @@ class Camille_PS_Sales_Report {
 
 	const TAB          = 'sales';
 	const PERIODS      = array( 30, 90, 365 );
-	const CACHE_PREFIX = 'camille_ps_sales_';
+	const CACHE_PREFIX = 'camille_ps_sales_v2_';
 	const MAX_ORDERS   = 2000;
 	const LATEST       = 20;
 
@@ -88,10 +88,11 @@ class Camille_PS_Sales_Report {
 		$currency = get_woocommerce_currency();
 		foreach ( self::orders( $days ) as $order ) {
 			$sale = $order->get_meta( Camille_PS_Sales::META );
-			if ( ! is_array( $sale ) || $currency !== ( $sale['currency'] ?? '' ) ) {
+			$type = is_array( $sale ) ? (string) ( $sale['type'] ?? '' ) : '';
+			// Some order stores ignore the meta_query: orders without a sale of Camille are skipped here too.
+			if ( ! in_array( $type, array( 'direct', 'assisted' ), true ) || $currency !== ( $sale['currency'] ?? '' ) ) {
 				continue;
 			}
-			$type = 'direct' === ( $sale['type'] ?? '' ) ? 'direct' : 'assisted';
 			++$totals[ $type ];
 			$totals['directValue']   += (float) ( $sale['directValue'] ?? 0 );
 			$totals['assistedValue'] += (float) ( $sale['assistedValue'] ?? 0 );

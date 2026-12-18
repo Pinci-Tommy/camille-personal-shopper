@@ -4,7 +4,7 @@ Tags: ai shopping assistant, virtual try-on, ai chatbot, fashion, product recomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ No. Credits and catalog stay on your Pinci account. Connect again with the same 
 Fonts shipped with the plugin: Manrope (The Manrope Project Authors) and Cormorant Garamond (The Cormorant Project Authors), both under the SIL Open Font License 1.1, see assets/fonts.
 
 == Changelog ==
+
+= 0.10.1 =
+* Sales section: orders without products proposed by Camille no longer appear as assisted sales on some shops.
 
 = 0.10.0 =
 * New Sales section in WooCommerce > Camille: the paid orders that hold products proposed by Camille. A direct sale is a product opened from the chat and bought within 7 days; an assisted sale is a product Camille proposed and the customer bought within 30 days. Only the value of those products counts; the total of the orders is shown apart.
